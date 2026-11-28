@@ -1,0 +1,21 @@
+name: Read-only threshold sensitivity
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'scripts/research_thresholds.py'
+      - '.github/workflows/threshold-research.yml'
+permissions:
+  contents: read
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -r requirements.txt
+      - name: Run frozen-score threshold sensitivity
+        run: python scripts/research_thresholds.py
