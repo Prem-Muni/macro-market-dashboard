@@ -304,6 +304,11 @@ def derive_breadth(sessions: pd.DatetimeIndex):
         closes, retry_notes = repair_recent_constituent_bars(sessions, membership, closes)
         errors.extend(retry_notes)
         result, coverage, calc_errors = calculate_breadth(sessions, membership, closes)
+        if any(pd.isna(result[col].get(final_session)) for col in ("SPX_BREADTH200","NDX_ADV","NDX_DECL")):
+            from feed_recovery import recover_constituents
+            closes, individual_notes = recover_constituents(sessions,membership,closes)
+            errors.extend(individual_notes)
+            result, coverage, calc_errors = calculate_breadth(sessions,membership,closes)
     errors.extend(calc_errors)
     for index_name, pct in sorted(coverage.items()):
         errors.append(f"Breadth {index_name} validated recent-session constituent coverage: {pct:.1f}% (minimum {REQUIRED_COVERAGE:.0%})")
