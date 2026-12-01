@@ -45,18 +45,19 @@ EXTRA_COLUMNS={"SPX_BREADTH200","NDX_ADV","NDX_DECL"}
 HISTORY_START=(pd.Timestamp.now(tz="UTC").tz_localize(None).normalize()
                -pd.DateOffset(months=34)).strftime("%Y-%m-%d")
 
-def download_yahoo():
+def download_yahoo(start=None, end=None):
     import yfinance as yf
     series={}
     sources={}
     errors=[]
+    start=start or HISTORY_START
     names=list(SYMBOLS)
     # Chunks are gentler on an unofficial upstream. Per-symbol gaps remain N/A.
     for ix in range(0,len(names),5):
         batch=names[ix:ix+5]
         tickers=[SYMBOLS[k] for k in batch]
         try:
-            data=yf.download(tickers=tickers,start=HISTORY_START,interval="1d",auto_adjust=False,threads=False,
+            data=yf.download(tickers=tickers,start=start,end=end,interval="1d",auto_adjust=False,threads=False,
                              group_by="ticker",progress=False,timeout=25)
         except Exception as exc:
             errors.append(f"Yahoo batch {tickers}: {exc}")
@@ -76,7 +77,7 @@ def download_yahoo():
     for key,alt in FALLBACKS.items():
         if key in series and len(series[key])>20: continue
         try:
-            data=yf.download(alt,start=HISTORY_START,interval="1d",auto_adjust=False,threads=False,progress=False,timeout=25)
+            data=yf.download(alt,start=start,end=end,interval="1d",auto_adjust=False,threads=False,progress=False,timeout=25)
             vals=data["Close"]
             if isinstance(vals,pd.DataFrame): vals=vals.iloc[:,0]
             vals=pd.to_numeric(vals,errors="coerce").dropna()
@@ -367,7 +368,7 @@ def repair_vxn_only(previous, series, day, provider):
         "previous_observation_session":prior_day if before is not None and before>0 else None,
         "latest_vendor_session":session,"status":"same_date_observation"}
     result["repair_metadata"]={"kind":"single_missing_vxn","session":session,"original_generated_at":previous["generated_at"],
-        "source":provider,"research_note":"Research results preserved from original full build; refreshed on next full session."}
+        "source":provider,"research_note":"Archived research preserved; refreshed separately from daily collection."}
     result["generated_at"]=datetime.now(timezone.utc).isoformat()
     result["market_insights_history"]=merge_daily_archive(previous,result)
     check_completed_snapshot(result,day)
@@ -448,12 +449,30 @@ def merge_missing_eod(previous, candidate, day):
                 m=result["markets"][market]
                 m["swing"]=swing_from_bounds(m["score"],before,m["confirmation"],result["signals"][trend]["state"])
     result["repair_metadata"]={"kind":"missing_inputs_only","session":day.isoformat(),"filled_signals":filled,
-        "original_generated_at":previous["generated_at"],"research_note":"Research results preserved from original full build; refreshed on next full session."}
+        "original_generated_at":previous["generated_at"],"research_note":"Archived research preserved; refreshed separately from daily collection."}
     result["generated_at"]=datetime.now(timezone.utc).isoformat()
     result["warnings"]=[x for x in candidate.get("warnings",[]) if isinstance(x,str)]
     result['recovery_audit']=candidate.get('recovery_audit',{})
     result["market_insights_history"]=merge_daily_archive(previous,result,allow_info_enrichment=not scored_added)
     check_completed_snapshot(result,day)
+    return result
+
+
+def preserve_research(result, previous):
+    """Freeze derived research; operational history is only the recent model window."""
+    if previous.get("research_history") and previous.get("research_as_of"):
+        result["research_history"]=deepcopy(previous["research_history"])
+        result["research_as_of"]=previous["research_as_of"]
+        for k in ("backtest","validation_20w","history_window_months"):
+            result[k]=deepcopy(previous[k])
+    else:
+        baseline=json.loads((ROOT/"research"/"frozen_20261127.json").read_text())
+        result["research_history"]=baseline["history"]
+        result["research_as_of"]=baseline["as_of"]
+        for k in ("backtest","validation_20w","history_window_months"):
+            result[k]=baseline[k]
+    result["research_refresh_policy"]="Archived study; refreshed separately, not by the daily market feed."
+    result["history"]=result.get("history",[])[-15:]
     return result
 
 
@@ -470,6 +489,10 @@ def main():
     DATA.mkdir(parents=True,exist_ok=True)
     needed = expected_close()
     prior = json.loads(OUT.read_text(encoding='utf-8')) if OUT.exists() else {}
+    if prior.get('session') and not prior.get('research_history'):
+        # Metadata-only migration; preserve all observed current and saved EOD scores.
+        prior=preserve_research(prior,prior)
+        write_snapshot(prior)
     prior_day = prior.get('session')
     finalized = is_recovery_complete(prior)
     # No provider requests on holidays/weekends/pre-close if the latest saved
@@ -510,13 +533,16 @@ def main():
             write_snapshot(fixed)
             print("::notice::VXN-only repair complete; both markets 16/16; other observed signals and prices retained")
         return
-    prices,sources,errors=download_yahoo()
+    live_start=(pd.Timestamp(needed)-pd.DateOffset(months=14)).date().isoformat()
+    live_end=(pd.Timestamp(needed)+pd.Timedelta(days=1)).date().isoformat()
+    print(f'::notice::Daily-only input window {live_start} through {needed}; archived research is not rebuilt')
+    prices,sources,errors=download_yahoo(start=live_start,end=live_end)
     # yfinance's historical batch request can lag a complete equity session.
     # Recheck missing SPY/QQQ closes individually before the strict EOD guard.
     # No single-symbol daily close => no update; preserve the prior snapshot.
     if needed is not None:
         recovery_status = {}
-        refreshed = recover_raw(prices,sources,errors,needed,{k:SYMBOLS[k] for k in SYMBOLS if k not in CBOE},HISTORY_START)
+        refreshed = recover_raw(prices,sources,errors,needed,{k:SYMBOLS[k] for k in SYMBOLS if k not in CBOE},live_start)
         recovery_status["individual"]=refreshed
         for symbol, outcome in refreshed.items():
             print(f"::notice::EOD Yahoo equity close status: {symbol}: {outcome}")
@@ -559,7 +585,7 @@ def main():
                 cboe[key]=series
                 prices[key]=series.combine_first(prices.get(key,pd.Series(dtype=float))).sort_index()
                 sources[key]="Cboe official historical CSV: "+key+" (targeted retry)"
-        recovery_status["volatility"]=recover_raw(prices,sources,errors,needed,{k:SYMBOLS[k] for k in missing_vol},HISTORY_START,max_seconds=60)
+        recovery_status["volatility"]=recover_raw(prices,sources,errors,needed,{k:SYMBOLS[k] for k in missing_vol},live_start,max_seconds=60)
         recovery_status["authorized_volatility"]=recover_authorized(prices,sources,errors,needed,missing_vol,ROOT)
     extra,e_err=load_extra();errors+=e_err
     if not all(k in prices and len(prices[k])>200 for k in ("SPY","QQQ")):
@@ -576,7 +602,7 @@ def main():
     licensed_cols = set(extra.columns) if extra is not None else set()
     if os.environ.get("DISABLE_EXPERIMENTAL_BREADTH", "0") != "1":
         try:
-            estimate, coverage, breadth_errors = derive_breadth(df.index)
+            estimate, coverage, breadth_errors = derive_breadth(df.index,history_start=live_start,history_end=live_end)
             errors.extend(breadth_errors)
             # Preserve the actionable breadth failure cause in GitHub Actions.
             # Previously it was often lost among the first 8 generic warnings.
@@ -605,7 +631,8 @@ def main():
     # Workflow scheduled after close; manual runs during market hours may include incomplete bars.
     if "COPPER" in df and len(df) >= 2:
         print(f"::notice::Copper aligned dates: {df.index[-2].date()}, {df.index[-1].date()}; daily change classification input: {df['COPPER'].iloc[-1] - df['COPPER'].iloc[-2]:.8g}")
-    result=analyze(df,extra,sources,history_months=20)
+    result=analyze(df,extra,sources,history_months=20,live_only=True)
+    result=preserve_research(result,prior)
     # Workflow jobs can succeed even when the provider hasn't published today's
     # common completed SPY/QQQ daily bar. Never publish a regressed or stale
     # session as a fresh model update. Keep the prior JSON/history unchanged.
