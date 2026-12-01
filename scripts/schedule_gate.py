@@ -7,7 +7,9 @@ from eod_freshness import CENTRAL, expected_close, is_early_close, most_recent_c
 EARLY_CRON="20,50 17,18 * 7,11,12 1-5"
 
 def eligible(event, cron, now, saved, finalized, backup_phase="manual"):
-    if event=="workflow_dispatch" and backup_phase=="manual":
+    if event=="push" or (event=="workflow_dispatch" and backup_phase=="manual"):
+        # Only the main-branch refresh request marker triggers a push run.
+        # The updater itself retains finalized data and refuses intraday bars.
         return True
     now=now.astimezone(CENTRAL)
     day=expected_close(now)
