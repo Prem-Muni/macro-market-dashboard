@@ -19,9 +19,8 @@ def eligible(event, cron, now, saved, finalized, backup_phase="manual"):
     if day is None:
         # A delayed trigger or independent backup can finish the most recent
         # already-published partial EOD; never start a new holiday/weekend day.
-        from update import can_repair_vxn
         day=most_recent_completed_session(now)
-        return not finalized and can_repair_vxn(saved,day)
+        return not finalized and saved.get("session")==day.isoformat()
     return not (finalized and saved.get("session","")>=day.isoformat())
 
 if __name__=="__main__":
