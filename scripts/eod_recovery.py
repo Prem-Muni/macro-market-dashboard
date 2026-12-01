@@ -45,7 +45,7 @@ def _close_series(data, symbol: str) -> pd.Series:
 
 def recover_missing_equity_closes(prices: dict, sources: dict, diagnostics: list,
                                   required_day: date, ticker_factory=None,
-                                  download=None) -> dict:
+                                  download=None, symbols=('SPY','QQQ')) -> dict:
     """Recheck the current EOD session separately when SPY/QQQ are behind.
 
     Mutates prices/sources only on provider-confirmed, dated, finite positive
@@ -58,11 +58,11 @@ def recover_missing_equity_closes(prices: dict, sources: dict, diagnostics: list
         download = download or yf.download
     target = pd.Timestamp(required_day)
     status = {}
-    for symbol in ('SPY', 'QQQ'):
+    for symbol in symbols:
         original = prices.get(symbol)
         existing = original if isinstance(original, pd.Series) else pd.Series(dtype=float)
         latest = existing.dropna().index.max() if not existing.dropna().empty else None
-        if latest is not None and pd.Timestamp(latest).normalize() >= target:
+        if target in existing.dropna().index:
             status[symbol] = 'already current'
             continue
         before = latest.strftime('%Y-%m-%d') if latest is not None else 'missing'
@@ -91,7 +91,7 @@ def recover_missing_equity_closes(prices: dict, sources: dict, diagnostics: list
                 continue
             # Only add truly missing newer bars, retaining the previous
             # historical series and avoiding a silent full-history rewrite.
-            addition = fresh.loc[fresh.index > pd.Timestamp(latest)] if latest is not None else fresh
+            addition = fresh.loc[[target]]
             updated = pd.concat([existing, addition])
             updated = updated[~updated.index.duplicated(keep='last')].sort_index()
             prices[symbol] = updated

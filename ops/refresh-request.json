@@ -1,6 +1,6 @@
 {
   "session": "2026-11-30",
-  "reason": "initial recovery after missed GitHub scheduled refresh",
-  "requested_at": "2026-11-30T19:24:00-06:00",
-  "source": "independent-watchdog"
+  "source": "independent-watchdog",
+  "reason": "recover missing breadth and equal-weight leadership",
+  "request_id": "multi-input-repair-20261130"
 }
