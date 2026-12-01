@@ -47,3 +47,7 @@ Verify in both Cloudflare invocation logs and GitHub Actions. A successful HTTP 
 References:
 - https://developers.cloudflare.com/workers/configuration/cron-triggers/
 - https://docs.github.com/en/rest/actions/workflows#create-a-workflow-dispatch-event
+
+## Independent watchdog using existing connected GitHub access
+
+The main-branch `ops/refresh-request.json` marker is a second trigger for the same refresh workflow. A trusted external scheduler can update that file only when the expected EOD snapshot is stale/incomplete or a deployment failed. The updater retains finalized scores, refuses intraday data, and the same concurrency group serializes all refreshes. The marker is not part of the public website and contains no credentials. A push to this path intentionally permits redeployment of an already finalized snapshot. GitHub-scheduled runs remain enabled. This is independent of GitHub's cron delivery, but still depends on Actions executing normal push events. The optional Cloudflare setup remains a stronger service-level backup if the watchdog is unavailable.
