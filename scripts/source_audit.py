@@ -33,7 +33,7 @@ def build_source_audit(frame, extra, prices, providers, cboe, session):
             official=cboe.get(key)
             if official is not None and _finite(official.get(day)) is not None:
                 source="Cboe official historical CSV"
-            elif key=="VXN" and "recovery" in provider:
+            elif "recovery" in provider or "Authorized exact-instrument" in provider:
                 source=provider
             else:
                 source="Yahoo fallback (unofficial)"
