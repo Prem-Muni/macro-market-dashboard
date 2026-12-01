@@ -424,9 +424,9 @@ def merge_missing_eod(previous, candidate, day):
         m["legacy_14"] = prune(score_of_legacy14(sigs,SHARED+[k for k in keys if k not in (macd,rsi)]))
         c = m["confirmation"]
         if breadth_key in filled and c["components"].get("breadth") is None:
-            value=result["signals"][breadth_key].get("value")
-            if safe(value) is not None:
-                c["components"]["breadth"]=value >= (2 if prefix=="sp" else 5)
+            confirmed=candidate["markets"][market]["confirmation"]["components"].get("breadth")
+            if isinstance(confirmed, bool):
+                c["components"]["breadth"]=confirmed
         c["confirmed"]=sum(v is True for v in c["components"].values())
         c["available"]=sum(v is not None for v in c["components"].values())
         result["history"][-1].update({prefix:m["score"]["bearish"],prefix+"_available":m["score"]["available"],prefix+"_max":m["score"]["possible_max"]})
