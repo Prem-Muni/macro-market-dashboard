@@ -135,8 +135,8 @@ async function loadResearch(){
   const data=await response.json();
   renderBacktest(data);
   renderQqqRisk(data);
-  const asof=data.session||data.backtest?.twenty_months?.end||'latest published snapshot';
-  status.textContent=`Research loaded from EOD snapshot ${asof}. Live scores and thresholds are unchanged by this page.`;
+  const asof=data.research_as_of||data.backtest?.twenty_months?.end||data.session||'latest published snapshot';
+  status.textContent=`Archived research through ${asof}. Updated separately from daily EOD collection; live scores and thresholds are unchanged.`;
  } catch(err){
   status.textContent=`Unable to load the latest rolling research (${err.message}). The dated decision tables above remain available.`;
  }

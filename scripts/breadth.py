@@ -95,11 +95,12 @@ def _close_from_batch(frame: pd.DataFrame, ticker: str) -> pd.Series | None:
         return None
 
 
-def acquire_closes(tickers: list[str], downloader: Callable | None = None, batch_size: int = 40, max_seconds: int = 350):
+def acquire_closes(tickers: list[str], downloader: Callable | None = None, batch_size: int = 40, max_seconds: int = 350, *, history_start=None, history_end=None):
     """Batched yfinance history. No per-ticker retry storm on throttling."""
     if downloader is None:
         import yfinance as yf
         downloader = yf.download
+    history_start=history_start or (pd.Timestamp.now(tz="UTC").tz_localize(None).normalize()-pd.DateOffset(months=34)).strftime("%Y-%m-%d")
     out = {}
     failures = []
     started = time.monotonic()
@@ -109,8 +110,7 @@ def acquire_closes(tickers: list[str], downloader: Callable | None = None, batch
             break
         batch = tickers[ix:ix + batch_size]
         try:
-            frame = downloader(tickers=batch, start=(pd.Timestamp.now(tz="UTC").tz_localize(None).normalize()
-                                      -pd.DateOffset(months=34)).strftime("%Y-%m-%d"), interval="1d",
+            frame = downloader(tickers=batch, start=history_start, end=history_end, interval="1d",
                                group_by="ticker", auto_adjust=True,
                                progress=False, threads=4, timeout=25)
             for ticker in batch:
@@ -282,7 +282,7 @@ def repair_recent_constituent_bars(
     return closes, notes
 
 
-def derive_breadth(sessions: pd.DatetimeIndex):
+def derive_breadth(sessions: pd.DatetimeIndex, *, history_start=None, history_end=None):
     """Network-dependent optional operation. Its failures never invent scores."""
     errors = []
     try:
@@ -290,7 +290,7 @@ def derive_breadth(sessions: pd.DatetimeIndex):
     except Exception as exc:
         return None, {}, [f"Constituent membership unavailable: {type(exc).__name__}: {str(exc)[:120]}"]
     all_tickers = sorted(set(membership["SP500"]) | set(membership["NDX100"]))
-    closes, dl_errors = acquire_closes(all_tickers)
+    closes, dl_errors = acquire_closes(all_tickers,history_start=history_start,history_end=history_end)
     errors.extend(dl_errors)
     result, coverage, calc_errors = calculate_breadth(sessions, membership, closes)
     final_session = pd.Timestamp(pd.DatetimeIndex(sessions)[-1]).normalize()
