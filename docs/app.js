@@ -81,14 +81,14 @@ function savedHistoryRows(data){
  }).sort((a,b)=>a.date.localeCompare(b.date));
 }
 function historyForChart(data,mode){
- return mode==='research'?data?.history||[]:savedHistoryRows(data);
+ return mode==='research'?data?.research_history||data?.history||[]:savedHistoryRows(data);
 }
 function plot(history){
  const svg=$('history-svg');svg.replaceChildren();
  const saved=historyMode==='saved';
  const all=snapshot?.market_insights_history||historyMode==='research'?historyForChart(snapshot,historyMode):(history||[]);
  const usingSaved=saved&&!!snapshot?.market_insights_history;
- const source=usingSaved?'Saved EOD observations':'Reconstructed research — not original publications';
+ const source=usingSaved?'Saved EOD observations':'Archived reconstructed research — not original publications';
  const data=horizon===30||horizon===90?all.slice(-horizon):
   horizon==='year'&&all.length?all.filter(r=>Date.parse(r.date+'T00:00:00Z')>=Date.parse(all.at(-1).date+'T00:00:00Z')-365*86400000):
   all;
