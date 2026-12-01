@@ -15,7 +15,7 @@ from pathlib import Path
 from types import SimpleNamespace
 import pandas as pd
 import requests
-from engine import analyze, scored_signal_changes, score_momentum_bounds, swing_from_bounds, volatility_signal, score_of, score_of_legacy14, SHARED, ND, safe
+from engine import analyze, scored_signal_changes, score_momentum_bounds, swing_from_bounds, volatility_signal, score_of, score_of_legacy14, SHARED, SP, ND, safe
 from breadth import derive_breadth
 from price_risk import build_price_moves
 from insights_history import merge_daily_archive
@@ -368,6 +368,82 @@ def repair_vxn_only(previous, series, day, provider):
     return result
 
 
+def merge_missing_eod(previous, candidate, day):
+    """Fill only independently dated missing inputs of a verified partial snapshot.
+    A fresh provider build may revise unrelated bars; those revisions are not
+    permission to change previously observed signals, prices or research.
+    """
+    try:
+        check_completed_snapshot(previous, day)
+        check_completed_snapshot(candidate, day)
+    except (RuntimeError, TypeError, KeyError, ValueError):
+        return None
+    if previous.get("model_version") != candidate.get("model_version") or is_finalized_snapshot(previous):
+        return None
+    if previous["price_moves"] != candidate["price_moves"]:
+        return None
+    dependencies = {
+        "qqqe_qqq": ("QQQE", "QQQ"),
+        "sp_breadth1d": ("SPX_BREADTH200",),
+        "sp_breadth5d": ("SPX_BREADTH200",),
+        "sp_breadth200": ("SPX_BREADTH200",),
+        "nd_breadth1d": ("NDX_ADV", "NDX_DECL"),
+        "nd_breadth5d": ("NDX_ADV", "NDX_DECL"),
+    }
+    result = deepcopy(previous)
+    audit = candidate.get("source_audit", {}).get("observations", {})
+    filled = []
+    for key, deps in dependencies.items():
+        before = previous.get("signals", {}).get(key, {})
+        after = candidate.get("signals", {}).get(key, {})
+        if before.get("state") != "na" or after.get("state") not in ("bull","bear","warn"):
+            continue
+        if not all(audit.get(dep, {}).get("observation_session") == day.isoformat()
+                   and audit[dep].get("status") == "same_date_observation" for dep in deps):
+            continue
+        result["signals"][key] = deepcopy(after)
+        filled.append(key)
+        for dep in deps:
+            if dep == "QQQ":
+                continue
+            result["source_audit"]["observations"][dep] = deepcopy(audit[dep])
+            if dep in candidate.get("sources", {}):
+                result["sources"][dep] = deepcopy(candidate["sources"][dep])
+    if not set(filled).intersection(SHARED+SP+ND):
+        return None
+    sigs = {k:SimpleNamespace(**v) for k,v in result["signals"].items()}
+    for market, keys, breadth_key, trend_key, prefix in (
+        ("sp500",SP,"sp_breadth5d","spy_trend","sp"),
+        ("nasdaq100",ND,"nd_breadth5d","qqq_trend","nd"),
+    ):
+        m = result["markets"][market]
+        def prune(s): return {k:v for k,v in s.items() if k!="available_keys"}
+        m["score"] = prune(score_of(sigs,SHARED+keys))
+        macd = prefix+"_macd"; rsi=prefix+"_rsi14"
+        m["legacy_15"] = prune(score_of(sigs,SHARED+[k for k in keys if k!=macd]))
+        m["legacy_14"] = prune(score_of_legacy14(sigs,SHARED+[k for k in keys if k not in (macd,rsi)]))
+        c = m["confirmation"]
+        if breadth_key in filled and c["components"].get("breadth") is None:
+            value=result["signals"][breadth_key].get("value")
+            if safe(value) is not None:
+                c["components"]["breadth"]=value >= (2 if prefix=="sp" else 5)
+        c["confirmed"]=sum(v is True for v in c["components"].values())
+        c["available"]=sum(v is not None for v in c["components"].values())
+        result["history"][-1].update({prefix:m["score"]["bearish"],prefix+"_available":m["score"]["available"],prefix+"_max":m["score"]["possible_max"]})
+    result, reason=protect_retry(previous,result)
+    if reason:
+        print("::warning::Missing-input merge rejected: "+reason)
+        return None
+    use_published_prior(previous,result)
+    result["repair_metadata"]={"kind":"missing_inputs_only","session":day.isoformat(),"filled_signals":filled,
+        "original_generated_at":previous["generated_at"],"research_note":"Research results preserved from original full build; refreshed on next full session."}
+    result["generated_at"]=datetime.now(timezone.utc).isoformat()
+    result["warnings"]=[x for x in candidate.get("warnings",[]) if isinstance(x,str)]
+    result["market_insights_history"]=merge_daily_archive(previous,result)
+    check_completed_snapshot(result,day)
+    return result
+
+
 def write_snapshot(result):
     temporary=OUT.with_name("latest.json.tmp")
     try:
@@ -426,7 +502,7 @@ def main():
     # Recheck missing SPY/QQQ closes individually before the strict EOD guard.
     # No single-symbol daily close => no update; preserve the prior snapshot.
     if needed is not None:
-        refreshed = recover_missing_equity_closes(prices, sources, errors, needed)
+        refreshed = recover_missing_equity_closes(prices, sources, errors, needed, symbols=('SPY','QQQ','QQQE'))
         for symbol, outcome in refreshed.items():
             print(f"::notice::EOD Yahoo equity close status: {symbol}: {outcome}")
         # If Yahoo's latest daily close is still missing, try a DIFFERENT
@@ -557,6 +633,13 @@ def main():
     # GitHub's existing workflow commits only docs/data/latest.json, so preserve
     # the append-only insight journal inside this file (no workflow edits needed).
     # Do not reconstruct earlier alerts from historical data.
+    if previous_snapshot.get('session') == result.get('session') and not is_finalized_snapshot(previous_snapshot):
+        merged = merge_missing_eod(previous_snapshot, result, needed)
+        if merged is not None:
+            write_snapshot(merged)
+            print('::notice::Recovered missing signals only: '+', '.join(merged['repair_metadata']['filled_signals']))
+            print('Coverage: SPY '+str(merged['markets']['sp500']['score']['available'])+'/16; QQQ '+str(merged['markets']['nasdaq100']['score']['available'])+'/16')
+            return
     result, retry_reason = protect_retry(previous_snapshot, result)
     use_published_prior(previous_snapshot, result)
     if retry_reason:
