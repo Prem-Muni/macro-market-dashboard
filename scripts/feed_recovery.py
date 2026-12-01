@@ -48,6 +48,40 @@ def merge_verified(old, fresh, target, *, min_overlap=3, rtol=.001, atol=.01):
     merged=old.combine_first(fresh).sort_index()
     return merged,bool(len(merged)>len(old))
 
+def recover_exact_day(old, symbol, target, ticker_factory, *, adjusted=False):
+    """Provider daily bars only, queried one exchange date at a time.
+    Validate the prior close on the identical request path; never splice a
+    different price basis or an intraday reconstruction. Reject corporate
+    actions on the recovered adjusted session for manual review.
+    """
+    old=clean(old); target=pd.Timestamp(target).normalize()
+    if target in old.index or old.empty:return old,False
+    previous=old.index[old.index<target]
+    if not len(previous):return old,False
+    prior=previous[-1]
+    if (target-prior).days>7:return old,False
+    ticker=ticker_factory(symbol)
+    def fetch(day):
+        return ticker.history(start=day.date().isoformat(),
+            end=(day+pd.Timedelta(days=1)).date().isoformat(),
+            interval="1d",auto_adjust=adjusted,actions=True,timeout=10)
+    try:
+        frame=fetch(target)
+        fresh=clean(_close_series(frame,symbol))
+        if list(fresh.index)!=[target]:return old,False
+        if adjusted:
+            for col in ("Dividends","Stock Splits","Capital Gains"):
+                if col in frame and (pd.to_numeric(frame[col],errors="coerce").fillna(0)!=0).any():
+                    return old,False
+        anchor=clean(_close_series(fetch(prior),symbol))
+        if list(anchor.index)!=[prior]:return old,False
+        p=float(old.loc[prior]); v=float(fresh.loc[target])
+        if abs(float(anchor.loc[prior])-p)>.005+.0005*abs(p):return old,False
+        if abs(v/p-1)>.25:return old,False
+        return old.combine_first(fresh).sort_index(),True
+    except Exception:
+        return old,False
+
 def stooq_daily(symbol,target,get=None):
     """Optional public CSV path, only US-listed stocks/ETFs. No bypass on denial."""
     if not symbol or not all(c.isalnum() or c in ".-" for c in symbol): raise ValueError("invalid US equity symbol")
@@ -89,6 +123,11 @@ def recover_raw(prices,sources,errors,required_day,symbols,history_start,*,ticke
                     prices[key]=merged; sources[key]="Yahoo Finance (unofficial): "+symbol+" "+label+" recovery"
                     statuses[key]="recovered"; break
             except Exception as exc: errors.append(f"{key} {label}: {type(exc).__name__}")
+        if key not in statuses and time.monotonic()-started<=max_seconds:
+            merged,added=recover_exact_day(old,symbol,target,ticker_factory)
+            if added:
+                prices[key]=merged; sources[key]="Yahoo Finance (unofficial): "+symbol+" exact-session daily recovery (prior close checked)"
+                statuses[key]="recovered_exact_session"
         if key not in statuses: statuses[key]="missing_after_retry"
     return statuses
 
@@ -121,10 +160,13 @@ def recover_constituents(sessions,membership,closes,*,ticker_factory=None,altern
     nd=set(membership.get("NDX100",[])); sp=set(membership.get("SP500",[]))
     tickers.sort(key=lambda k:(k not in nd or k not in sp,k not in nd,k))
     missing=[k for k in tickers if k in closes and len(closes[k])>=200 and not dates[-18:].isin(closes[k].dropna().index).all()]
-    started=time.monotonic(); counts={"yahoo":0,"stooq":0,"unresolved":0}
+    started=time.monotonic(); counts={"yahoo":0,"exact_session":0,"stooq":0,"unresolved":0}
     def recover(k):
         old=clean(closes[k]); begin=(target-pd.Timedelta(days=45)).date().isoformat()
         end=(target+pd.Timedelta(days=1)).date().isoformat()
+        if target not in old.index and time.monotonic()-started<=max_seconds:
+            merged,added=recover_exact_day(old,k,target,ticker_factory,adjusted=True)
+            if added:return k,merged,"exact_session"
         for label,fetch in (("yahoo",lambda:_close_series(ticker_factory(k).history(start=begin,end=end,interval="1d",auto_adjust=True,actions=False,timeout=10),k)),
                             ("stooq",lambda:alternate(k,target.date()))):
             if time.monotonic()-started>max_seconds: break
