@@ -186,6 +186,13 @@ def is_finalized_snapshot(snapshot: dict) -> bool:
         return False
 
 
+def is_recovery_complete(snapshot: dict) -> bool:
+    """Completeness for scheduling; score immutability is a separate rule."""
+    return is_finalized_snapshot(snapshot) and all(
+        snapshot.get("signals",{}).get(k,{}).get("state") in ("bull","bear","warn","wash","info")
+        for k in SIGNAL_INPUTS)
+
+
 def published_prior(previous: dict, fresh: dict):
     """Return exact previous published scores and available saved signal states."""
     day = fresh.get("price_moves", {}).get("previous_session")
@@ -379,7 +386,7 @@ def merge_missing_eod(previous, candidate, day):
         check_completed_snapshot(candidate, day)
     except (RuntimeError, TypeError, KeyError, ValueError):
         return None
-    if previous.get("model_version") != candidate.get("model_version") or is_finalized_snapshot(previous):
+    if previous.get("model_version") != candidate.get("model_version") or is_recovery_complete(previous):
         return None
     if previous["price_moves"] != candidate["price_moves"]:
         return None
@@ -403,8 +410,9 @@ def merge_missing_eod(previous, candidate, day):
             result["source_audit"]["observations"][dep] = deepcopy(audit[dep])
             if dep in candidate.get("sources", {}):
                 result["sources"][dep] = deepcopy(candidate["sources"][dep])
-    if not set(filled).intersection(SHARED+SP+ND):
+    if not filled:
         return None
+    scored_added=bool(set(filled).intersection(SHARED+SP+ND))
     sigs = {k:SimpleNamespace(**v) for k,v in result["signals"].items()}
     for market, keys, breadth_key, trend_key, prefix in (
         ("sp500",SP,"sp_breadth5d","spy_trend","sp"),
@@ -412,10 +420,11 @@ def merge_missing_eod(previous, candidate, day):
     ):
         m = result["markets"][market]
         def prune(s): return {k:v for k,v in s.items() if k!="available_keys"}
-        m["score"] = prune(score_of(sigs,SHARED+keys))
-        macd = prefix+"_macd"; rsi=prefix+"_rsi14"
-        m["legacy_15"] = prune(score_of(sigs,SHARED+[k for k in keys if k!=macd]))
-        m["legacy_14"] = prune(score_of_legacy14(sigs,SHARED+[k for k in keys if k not in (macd,rsi)]))
+        if set(filled).intersection(SHARED+keys):
+            m["score"] = prune(score_of(sigs,SHARED+keys))
+            macd = prefix+"_macd"; rsi=prefix+"_rsi14"
+            m["legacy_15"] = prune(score_of(sigs,SHARED+[k for k in keys if k!=macd]))
+            m["legacy_14"] = prune(score_of_legacy14(sigs,SHARED+[k for k in keys if k not in (macd,rsi)]))
         c = m["confirmation"]
         for component, related in CONFIRMATION_DEPENDENCIES[market].items():
             if c["components"].get(component) is None and any(k in filled for k in related):
@@ -424,17 +433,26 @@ def merge_missing_eod(previous, candidate, day):
         c["confirmed"]=sum(v is True for v in c["components"].values())
         c["available"]=sum(v is not None for v in c["components"].values())
         result["history"][-1].update({prefix:m["score"]["bearish"],prefix+"_available":m["score"]["available"],prefix+"_max":m["score"]["possible_max"]})
-    result, reason=protect_retry(previous,result)
-    if reason:
-        print("::warning::Missing-input merge rejected: "+reason)
-        return None
-    use_published_prior(previous,result)
+    if scored_added:
+        result, reason=protect_retry(previous,result)
+        if reason:
+            print("::warning::Missing-input merge rejected: "+reason)
+            return None
+        use_published_prior(previous,result)
+    else:
+        # Only informational gaps were filled; keep finalized scores and momentum intact.
+        anchor=result.get("retry_five_day_basis",{}).get("markets",{})
+        for market,prefix,trend in (("sp500","sp","spy_trend"),("nasdaq100","nd","qqq_trend")):
+            if prefix in anchor:
+                before=dict(bearish=anchor[prefix],possible_max=anchor[prefix+"_max"],available=anchor[prefix+"_available"],total=16)
+                m=result["markets"][market]
+                m["swing"]=swing_from_bounds(m["score"],before,m["confirmation"],result["signals"][trend]["state"])
     result["repair_metadata"]={"kind":"missing_inputs_only","session":day.isoformat(),"filled_signals":filled,
         "original_generated_at":previous["generated_at"],"research_note":"Research results preserved from original full build; refreshed on next full session."}
     result["generated_at"]=datetime.now(timezone.utc).isoformat()
     result["warnings"]=[x for x in candidate.get("warnings",[]) if isinstance(x,str)]
     result['recovery_audit']=candidate.get('recovery_audit',{})
-    result["market_insights_history"]=merge_daily_archive(previous,result)
+    result["market_insights_history"]=merge_daily_archive(previous,result,allow_info_enrichment=not scored_added)
     check_completed_snapshot(result,day)
     return result
 
@@ -453,7 +471,7 @@ def main():
     needed = expected_close()
     prior = json.loads(OUT.read_text(encoding='utf-8')) if OUT.exists() else {}
     prior_day = prior.get('session')
-    finalized = is_finalized_snapshot(prior)
+    finalized = is_recovery_complete(prior)
     # No provider requests on holidays/weekends/pre-close if the latest saved
     # session is complete. Also skip ordinary same-session backup reruns.
     if finalized and (needed is None or prior_day >= needed.isoformat()):
@@ -600,7 +618,7 @@ def main():
     check_completed_snapshot(result, needed)
     # A same-session rerun must not erase a verified result with fewer signals.
     # Exception: a formerly *unverified* snapshot may be repaired in place.
-    if previous_snapshot.get("session") == result.get("session") and is_finalized_snapshot(previous_snapshot):
+    if previous_snapshot.get("session") == result.get("session") and is_recovery_complete(previous_snapshot):
         print("::notice::Finalized same-session snapshot retained; provider revisions require review.")
         return
     # EOD MACD(12,26,9), now the 16th scored signal, with additional
@@ -631,7 +649,7 @@ def main():
     # GitHub's existing workflow commits only docs/data/latest.json, so preserve
     # the append-only insight journal inside this file (no workflow edits needed).
     # Do not reconstruct earlier alerts from historical data.
-    if previous_snapshot.get('session') == result.get('session') and not is_finalized_snapshot(previous_snapshot):
+    if previous_snapshot.get('session') == result.get('session') and not is_recovery_complete(previous_snapshot):
         merged = merge_missing_eod(previous_snapshot, result, needed)
         if merged is not None:
             write_snapshot(merged)
