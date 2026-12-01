@@ -1,0 +1,44 @@
+name: Read-only exact-session recovery validation
+on:
+  pull_request:
+    paths:
+      - 'scripts/feed_recovery.py'
+      - '.github/workflows/research-exact-session.yml'
+permissions:
+  contents: read
+jobs:
+  check:
+    if: github.head_ref == 'fix/exact-session-yahoo-20261130'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -r requirements.txt
+      - name: Verify candidate EOD without publishing
+        run: |
+          PYTHONPATH=scripts python - <<'PY'
+          import json,tempfile
+          from pathlib import Path
+          from datetime import date
+          import update
+          before=json.loads(update.OUT.read_text())
+          target=date.fromisoformat(before['session'])
+          update.expected_close=lambda:target
+          with tempfile.TemporaryDirectory() as tmp:
+              update.OUT=Path(tmp)/'latest.json'
+              update.OUT.write_text(json.dumps(before))
+              update.main()
+              after=json.loads(update.OUT.read_text())
+              print("EXACT_SESSION_RESULT="+json.dumps({"session":after["session"],"scores":{k:v["score"] for k,v in after["markets"].items()},"missing":[k for k,v in after["signals"].items() if v["state"]=="na"],"repair":after.get("repair_metadata")}))
+              assert after['session']==before['session']
+              assert all(after['signals'][k]==v for k,v in before['signals'].items() if v['state']!='na')
+              assert after['price_moves']==before['price_moves']
+              assert after['market_insights_history']['entries'][:-1]==before['market_insights_history']['entries'][:-1]
+              assert after['research_history']==before['research_history']
+              assert update.is_recovery_complete(after), 'candidate still incomplete; do not merge based on this test'
+          PY

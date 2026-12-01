@@ -8,7 +8,12 @@ const d=JSON.parse(fs.readFileSync('docs/data/latest.json','utf8'));
 test('saved history is separate from research and preserves the archived denominator',()=>{
  const original=JSON.stringify(d),saved=historyForChart(d,'saved');
  assert.equal(saved.length,d.market_insights_history.entries.length);
- assert.equal(historyForChart(d,'research'),d.history);
+ assert.equal(historyForChart(d,'research'),d.research_history||d.history);
+ // Archived research must win over the short operational window.
+ const archive=[{date:'2026-11-27',sp:7,nd:9}], operational=[{date:'2026-11-30',sp:6,nd:5}];
+ assert.equal(historyForChart({research_history:archive,history:operational},'research'),archive);
+ assert.equal(historyForChart({history:operational},'research'),operational);
+ assert.deepEqual(historyForChart({research_history:archive,history:operational},'saved'),[]);
  for(const row of saved){
   const archived=d.market_insights_history.entries.find(x=>x.session===row.date);
   for(const [k,s] of [['sp','spy'],['nd','qqq']]){
