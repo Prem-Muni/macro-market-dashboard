@@ -53,6 +53,7 @@ jobs:
         if: steps.schedule_gate.outputs.publish == 'true'
         env:
           SUPPLEMENTAL_DATA_URL: ${{ secrets.SUPPLEMENTAL_DATA_URL }}
+          EXACT_EOD_DATA_URL: ${{ secrets.EXACT_EOD_DATA_URL }}
         run: python scripts/update.py
       - name: Save snapshot to GitHub history (fail closed on conflict)
         id: save_snapshot
