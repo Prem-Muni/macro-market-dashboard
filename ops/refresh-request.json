@@ -1,6 +1,6 @@
 {
   "session": "2026-11-30",
   "source": "independent-watchdog",
-  "reason": "recover missing breadth and equal-weight leadership",
-  "request_id": "multi-input-repair-20261130"
+  "reason": "all-input recovery and alternate constituent feed",
+  "request_id": "all-signal-recovery-20261130"
 }

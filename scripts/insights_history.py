@@ -220,7 +220,7 @@ def make_daily_entry(result: dict) -> dict | None:
     return out
 
 
-def merge_daily_archive(previous: dict, fresh: dict) -> dict:
+def merge_daily_archive(previous: dict, fresh: dict, *, allow_info_enrichment=False) -> dict:
     """Preserve saved EOD records; add known Friday baseline and today's record.
 
     A Friday snapshot backfill is added once when missing, without touching
@@ -273,5 +273,8 @@ def merge_daily_archive(previous: dict, fresh: dict) -> dict:
             old_coverage = [previous_row[sym].get("available", 0) for sym in ("spy", "qqq")]
             new_coverage = [new[sym]["available"] for sym in ("spy", "qqq")]
             if same_model and all(n >= o for n, o in zip(new_coverage, old_coverage)) and any(n > o for n, o in zip(new_coverage, old_coverage)):
+                entries[-1] = new
+            elif allow_info_enrichment and same_model and all(previous_row[sym].get(k)==new[sym].get(k) for sym in ("spy","qqq") for k in ("score","available","total","close","previous_close")):
+                # Caller is the protected missing-input merge, never a reconstruction.
                 entries[-1] = new
     return {"version": VERSION, "entries": entries}

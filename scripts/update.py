@@ -25,6 +25,7 @@ from source_audit import build_source_audit
 from snapshot_integrity import check_completed_snapshot
 from eod_recovery import recover_missing_equity_closes, recover_vxn_close
 from public_eod import recover_public_etf_closes
+from feed_recovery import DEPENDENCIES as SIGNAL_INPUTS, CONFIRMATION_DEPENDENCIES, recover_raw, recover_etf_stooq, recover_authorized
 from zoneinfo import ZoneInfo
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -36,7 +37,7 @@ SYMBOLS={
  "OIL":"CL=F", "COPPER":"HG=F", "USD":"DX-Y.NYB", "TNX":"^TNX",
  "VIX":"^VIX", "VXN":"^VXN", "VIX3M":"^VIX3M",
 }
-FALLBACKS={"USD":"UUP", "TNX":"^TNX"}
+FALLBACKS={}  # no substitute ETF for the Dollar Index
 CBOE={k:f"https://cdn-api.cboe.com/api/global/us_indices/daily_prices/{k}_History.csv" for k in ("VIX","VXN","VIX3M")}
 EXTRA_COLUMNS={"SPX_BREADTH200","NDX_ADV","NDX_DECL"}
 # Twenty months of evaluated signals plus 200+ trading-session lookback.
@@ -183,6 +184,13 @@ def is_finalized_snapshot(snapshot: dict) -> bool:
         return True
     except (RuntimeError, TypeError, KeyError, ValueError):
         return False
+
+
+def is_recovery_complete(snapshot: dict) -> bool:
+    """Completeness for scheduling; score immutability is a separate rule."""
+    return is_finalized_snapshot(snapshot) and all(
+        snapshot.get("signals",{}).get(k,{}).get("state") in ("bull","bear","warn","wash","info")
+        for k in SIGNAL_INPUTS)
 
 
 def published_prior(previous: dict, fresh: dict):
@@ -378,18 +386,11 @@ def merge_missing_eod(previous, candidate, day):
         check_completed_snapshot(candidate, day)
     except (RuntimeError, TypeError, KeyError, ValueError):
         return None
-    if previous.get("model_version") != candidate.get("model_version") or is_finalized_snapshot(previous):
+    if previous.get("model_version") != candidate.get("model_version") or is_recovery_complete(previous):
         return None
     if previous["price_moves"] != candidate["price_moves"]:
         return None
-    dependencies = {
-        "qqqe_qqq": ("QQQE", "QQQ"),
-        "sp_breadth1d": ("SPX_BREADTH200",),
-        "sp_breadth5d": ("SPX_BREADTH200",),
-        "sp_breadth200": ("SPX_BREADTH200",),
-        "nd_breadth1d": ("NDX_ADV", "NDX_DECL"),
-        "nd_breadth5d": ("NDX_ADV", "NDX_DECL"),
-    }
+    dependencies = SIGNAL_INPUTS
     result = deepcopy(previous)
     audit = candidate.get("source_audit", {}).get("observations", {})
     filled = []
@@ -404,13 +405,14 @@ def merge_missing_eod(previous, candidate, day):
         result["signals"][key] = deepcopy(after)
         filled.append(key)
         for dep in deps:
-            if dep == "QQQ":
+            if result["source_audit"]["observations"].get(dep,{}).get("observation_session") == day.isoformat():
                 continue
             result["source_audit"]["observations"][dep] = deepcopy(audit[dep])
             if dep in candidate.get("sources", {}):
                 result["sources"][dep] = deepcopy(candidate["sources"][dep])
-    if not set(filled).intersection(SHARED+SP+ND):
+    if not filled:
         return None
+    scored_added=bool(set(filled).intersection(SHARED+SP+ND))
     sigs = {k:SimpleNamespace(**v) for k,v in result["signals"].items()}
     for market, keys, breadth_key, trend_key, prefix in (
         ("sp500",SP,"sp_breadth5d","spy_trend","sp"),
@@ -418,28 +420,39 @@ def merge_missing_eod(previous, candidate, day):
     ):
         m = result["markets"][market]
         def prune(s): return {k:v for k,v in s.items() if k!="available_keys"}
-        m["score"] = prune(score_of(sigs,SHARED+keys))
-        macd = prefix+"_macd"; rsi=prefix+"_rsi14"
-        m["legacy_15"] = prune(score_of(sigs,SHARED+[k for k in keys if k!=macd]))
-        m["legacy_14"] = prune(score_of_legacy14(sigs,SHARED+[k for k in keys if k not in (macd,rsi)]))
+        if set(filled).intersection(SHARED+keys):
+            m["score"] = prune(score_of(sigs,SHARED+keys))
+            macd = prefix+"_macd"; rsi=prefix+"_rsi14"
+            m["legacy_15"] = prune(score_of(sigs,SHARED+[k for k in keys if k!=macd]))
+            m["legacy_14"] = prune(score_of_legacy14(sigs,SHARED+[k for k in keys if k not in (macd,rsi)]))
         c = m["confirmation"]
-        if breadth_key in filled and c["components"].get("breadth") is None:
-            confirmed=candidate["markets"][market]["confirmation"]["components"].get("breadth")
-            if isinstance(confirmed, bool):
-                c["components"]["breadth"]=confirmed
+        for component, related in CONFIRMATION_DEPENDENCIES[market].items():
+            if c["components"].get(component) is None and any(k in filled for k in related):
+                confirmed=candidate["markets"][market]["confirmation"]["components"].get(component)
+                if isinstance(confirmed,bool): c["components"][component]=confirmed
         c["confirmed"]=sum(v is True for v in c["components"].values())
         c["available"]=sum(v is not None for v in c["components"].values())
         result["history"][-1].update({prefix:m["score"]["bearish"],prefix+"_available":m["score"]["available"],prefix+"_max":m["score"]["possible_max"]})
-    result, reason=protect_retry(previous,result)
-    if reason:
-        print("::warning::Missing-input merge rejected: "+reason)
-        return None
-    use_published_prior(previous,result)
+    if scored_added:
+        result, reason=protect_retry(previous,result)
+        if reason:
+            print("::warning::Missing-input merge rejected: "+reason)
+            return None
+        use_published_prior(previous,result)
+    else:
+        # Only informational gaps were filled; keep finalized scores and momentum intact.
+        anchor=result.get("retry_five_day_basis",{}).get("markets",{})
+        for market,prefix,trend in (("sp500","sp","spy_trend"),("nasdaq100","nd","qqq_trend")):
+            if prefix in anchor:
+                before=dict(bearish=anchor[prefix],possible_max=anchor[prefix+"_max"],available=anchor[prefix+"_available"],total=16)
+                m=result["markets"][market]
+                m["swing"]=swing_from_bounds(m["score"],before,m["confirmation"],result["signals"][trend]["state"])
     result["repair_metadata"]={"kind":"missing_inputs_only","session":day.isoformat(),"filled_signals":filled,
         "original_generated_at":previous["generated_at"],"research_note":"Research results preserved from original full build; refreshed on next full session."}
     result["generated_at"]=datetime.now(timezone.utc).isoformat()
     result["warnings"]=[x for x in candidate.get("warnings",[]) if isinstance(x,str)]
-    result["market_insights_history"]=merge_daily_archive(previous,result)
+    result['recovery_audit']=candidate.get('recovery_audit',{})
+    result["market_insights_history"]=merge_daily_archive(previous,result,allow_info_enrichment=not scored_added)
     check_completed_snapshot(result,day)
     return result
 
@@ -458,7 +471,7 @@ def main():
     needed = expected_close()
     prior = json.loads(OUT.read_text(encoding='utf-8')) if OUT.exists() else {}
     prior_day = prior.get('session')
-    finalized = is_finalized_snapshot(prior)
+    finalized = is_recovery_complete(prior)
     # No provider requests on holidays/weekends/pre-close if the latest saved
     # session is complete. Also skip ordinary same-session backup reruns.
     if finalized and (needed is None or prior_day >= needed.isoformat()):
@@ -502,7 +515,9 @@ def main():
     # Recheck missing SPY/QQQ closes individually before the strict EOD guard.
     # No single-symbol daily close => no update; preserve the prior snapshot.
     if needed is not None:
-        refreshed = recover_missing_equity_closes(prices, sources, errors, needed, symbols=('SPY','QQQ','QQQE'))
+        recovery_status = {}
+        refreshed = recover_raw(prices,sources,errors,needed,{k:SYMBOLS[k] for k in SYMBOLS if k not in CBOE},HISTORY_START)
+        recovery_status["individual"]=refreshed
         for symbol, outcome in refreshed.items():
             print(f"::notice::EOD Yahoo equity close status: {symbol}: {outcome}")
         # If Yahoo's latest daily close is still missing, try a DIFFERENT
@@ -512,6 +527,9 @@ def main():
         for symbol, outcome in recovered.items():
             if outcome != "already current via primary feed":
                 print(f"::notice::Nasdaq public daily {symbol}: {outcome}")
+        recovery_status["nasdaq"]=recovered
+        recovery_status["stooq"]=recover_etf_stooq(prices,sources,errors,needed)
+        recovery_status["authorized"]=recover_authorized(prices,sources,errors,needed,SYMBOLS,ROOT)
         required_ts = pd.Timestamp(needed)
         missing = [symbol for symbol in ("SPY", "QQQ")
                    if symbol not in prices or required_ts not in prices[symbol].dropna().index]
@@ -530,19 +548,19 @@ def main():
             sources[key]=f"Cboe historical; Yahoo fallback on missing dates ({key})"
         else:
             prices[key]=s; sources[key]=cb_sources[key]
-    # Targeted exact-date retry when the Cboe/Yahoo batch is stale.
-    if needed is not None:
-        target=pd.Timestamp(needed)
-        if target not in prices.get("VXN",pd.Series(dtype=float)).dropna().index:
-            retry,_,retry_errors=official_cboe(("VXN",),fresh=True)
-            errors.extend(retry_errors)
-            if target in retry.get("VXN",pd.Series(dtype=float)).dropna().index:
-                cboe["VXN"]=retry["VXN"]
-                prices["VXN"]=retry["VXN"].combine_first(prices.get("VXN",pd.Series(dtype=float))).sort_index()
-                sources["VXN"]="Cboe official historical CSV: VXN (targeted retry)"
-            else:
-                outcome=recover_vxn_close(prices,sources,errors,needed)
-                print("::notice::VXN exact-date recovery: "+outcome)
+    # All three volatility series get an official no-cache retry and a same-symbol daily backup.
+    target=pd.Timestamp(needed)
+    missing_vol=[k for k in CBOE if target not in prices.get(k,pd.Series(dtype=float)).dropna().index]
+    if missing_vol:
+        retry,_,retry_errors=official_cboe(missing_vol,fresh=True)
+        errors.extend(retry_errors)
+        for key,series in retry.items():
+            if target in series.index:
+                cboe[key]=series
+                prices[key]=series.combine_first(prices.get(key,pd.Series(dtype=float))).sort_index()
+                sources[key]="Cboe official historical CSV: "+key+" (targeted retry)"
+        recovery_status["volatility"]=recover_raw(prices,sources,errors,needed,{k:SYMBOLS[k] for k in missing_vol},HISTORY_START,max_seconds=60)
+        recovery_status["authorized_volatility"]=recover_authorized(prices,sources,errors,needed,missing_vol,ROOT)
     extra,e_err=load_extra();errors+=e_err
     if not all(k in prices and len(prices[k])>200 for k in ("SPY","QQQ")):
         raise RuntimeError("SPY and QQQ daily histories are required; keeping prior snapshot")
@@ -600,12 +618,8 @@ def main():
     check_completed_snapshot(result, needed)
     # A same-session rerun must not erase a verified result with fewer signals.
     # Exception: a formerly *unverified* snapshot may be repaired in place.
-    if previous_snapshot.get("session") == result.get("session") and is_finalized_snapshot(previous_snapshot):
+    if previous_snapshot.get("session") == result.get("session") and is_recovery_complete(previous_snapshot):
         print("::notice::Finalized same-session snapshot retained; provider revisions require review.")
-        return
-    if is_same_session_quality_regression(previous_snapshot, result):
-        print("::warning::Same-session refresh has fewer validated signals than the "
-              "already verified snapshot; preserving the more complete prior result.")
         return
     # EOD MACD(12,26,9), now the 16th scored signal, with additional
     # display values derived from the same completed EOD close series.
@@ -613,6 +627,8 @@ def main():
     check_completed_snapshot(result, needed)
     result["source_audit"] = build_source_audit(df, extra, prices, sources, cboe, result["session"])
     result["source_audit"]["early_equity_close"] = is_early_close(needed)
+    result["recovery_audit"] = recovery_status
+    print("::notice::Raw-input recovery: "+json.dumps(recovery_status,sort_keys=True))
     result["sources"]={k:{"provider":v,"latest_session":prices[k].dropna().index.max().strftime("%Y-%m-%d")}
                        for k,v in sources.items() if k in prices and not prices[k].dropna().empty}
     for key in ("SPX_BREADTH200", "NDX_ADV", "NDX_DECL"):
@@ -633,13 +649,16 @@ def main():
     # GitHub's existing workflow commits only docs/data/latest.json, so preserve
     # the append-only insight journal inside this file (no workflow edits needed).
     # Do not reconstruct earlier alerts from historical data.
-    if previous_snapshot.get('session') == result.get('session') and not is_finalized_snapshot(previous_snapshot):
+    if previous_snapshot.get('session') == result.get('session') and not is_recovery_complete(previous_snapshot):
         merged = merge_missing_eod(previous_snapshot, result, needed)
         if merged is not None:
             write_snapshot(merged)
             print('::notice::Recovered missing signals only: '+', '.join(merged['repair_metadata']['filled_signals']))
             print('Coverage: SPY '+str(merged['markets']['sp500']['score']['available'])+'/16; QQQ '+str(merged['markets']['nasdaq100']['score']['available'])+'/16')
             return
+    if is_same_session_quality_regression(previous_snapshot, result):
+        print("::warning::Same-session coverage regression; preserving saved observations")
+        return
     result, retry_reason = protect_retry(previous_snapshot, result)
     use_published_prior(previous_snapshot, result)
     if retry_reason:
