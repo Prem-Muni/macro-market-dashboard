@@ -1,6 +1,11 @@
 name: Refresh EOD dashboard
 
 on:
+  # A scoped external watchdog can trigger the same workflow through a normal
+  # repository write. No token or external secret is stored in the marker.
+  push:
+    branches: [main]
+    paths: ['ops/refresh-request.json']
   schedule:
     # UTC probes cover both CST and CDT. Python gate uses the NYSE calendar.
     - cron: '20,50 17,18 * 7,11,12 1-5'
@@ -59,7 +64,7 @@ jobs:
           git add docs/data/latest.json
           if git diff --cached --quiet; then
             echo "No new data"
-            if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.backup_phase }}" = "manual" ]; then echo "deploy=true" >> "$GITHUB_OUTPUT"; else echo "deploy=false" >> "$GITHUB_OUTPUT"; fi
+            if [ "${{ github.event_name }}" = "push" ] || { [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.backup_phase }}" = "manual" ]; }; then echo "deploy=true" >> "$GITHUB_OUTPUT"; else echo "deploy=false" >> "$GITHUB_OUTPUT"; fi
           else
             echo "deploy=true" >> "$GITHUB_OUTPUT"
             git commit -m "Update market dashboard [skip ci]"
