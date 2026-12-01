@@ -305,6 +305,11 @@ def derive_breadth(sessions: pd.DatetimeIndex):
         errors.extend(retry_notes)
         result, coverage, calc_errors = calculate_breadth(sessions, membership, closes)
         if any(pd.isna(result[col].get(final_session)) for col in ("SPX_BREADTH200","NDX_ADV","NDX_DECL")):
+            from sip_backup import recover_breadth
+            closes, sip_notes = recover_breadth(sessions,membership,closes)
+            errors.extend(sip_notes)
+            result, coverage, calc_errors = calculate_breadth(sessions,membership,closes)
+        if any(pd.isna(result[col].get(final_session)) for col in ("SPX_BREADTH200","NDX_ADV","NDX_DECL")):
             from feed_recovery import recover_constituents
             closes, individual_notes = recover_constituents(sessions,membership,closes)
             errors.extend(individual_notes)

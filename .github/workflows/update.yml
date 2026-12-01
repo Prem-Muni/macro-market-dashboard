@@ -54,6 +54,9 @@ jobs:
         env:
           SUPPLEMENTAL_DATA_URL: ${{ secrets.SUPPLEMENTAL_DATA_URL }}
           EXACT_EOD_DATA_URL: ${{ secrets.EXACT_EOD_DATA_URL }}
+          ALPACA_KEY_ID: ${{ secrets.ALPACA_KEY_ID }}
+          ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
+          ALPACA_DERIVED_DATA_ALLOWED: ${{ vars.ALPACA_DERIVED_DATA_ALLOWED }}
         run: python scripts/update.py
       - name: Save snapshot to GitHub history (fail closed on conflict)
         id: save_snapshot

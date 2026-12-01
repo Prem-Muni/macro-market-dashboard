@@ -25,6 +25,7 @@ from source_audit import build_source_audit
 from snapshot_integrity import check_completed_snapshot
 from eod_recovery import recover_missing_equity_closes, recover_vxn_close
 from public_eod import recover_public_etf_closes
+from sip_backup import recover_etfs as recover_sip_etfs
 from feed_recovery import DEPENDENCIES as SIGNAL_INPUTS, CONFIRMATION_DEPENDENCIES, recover_raw, recover_etf_stooq, recover_authorized
 from zoneinfo import ZoneInfo
 
@@ -528,6 +529,7 @@ def main():
             if outcome != "already current via primary feed":
                 print(f"::notice::Nasdaq public daily {symbol}: {outcome}")
         recovery_status["nasdaq"]=recovered
+        recovery_status["sip"]=recover_sip_etfs(prices,sources,errors,needed)
         recovery_status["stooq"]=recover_etf_stooq(prices,sources,errors,needed)
         recovery_status["authorized"]=recover_authorized(prices,sources,errors,needed,SYMBOLS,ROOT)
         required_ts = pd.Timestamp(needed)
