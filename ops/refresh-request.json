@@ -1,6 +1,6 @@
 {
   "session": "2026-11-30",
-  "source": "independent-watchdog",
-  "reason": "lightweight live data collection and archived research preservation",
-  "request_id": "lightweight-daily-20261130"
+  "source": "operator-recovery",
+  "reason": "validated exact-session recovery now merged",
+  "request_id": "exact-session-validated-20261130"
 }
