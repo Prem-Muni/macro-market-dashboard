@@ -50,7 +50,7 @@
         target.append(row);
       }
     }
-    put('validation-audit-status',data.audit_version===2?'Calendar audit: '+(data.calendar_missing_price_dates?.length||0)+' missing expected price dates in the study window. Cross-regime non-overlap sample and next-close paired results are descriptive only.':'Pending the next full completed EOD build; existing historical results are preserved.');
+    put('validation-audit-status',data.audit_version===2?'Calendar audit: '+(data.calendar_missing_price_dates?.length||0)+' missing expected price dates in the study window. Cross-regime non-overlap sample and next-close paired results are descriptive only.':'Not available in this archived study; requires a separate research build.');
     $('validation-export').disabled=false;
   }
   async function refresh(){
@@ -65,7 +65,7 @@
         return;
       }
       data=v;put('validation-period',`${v.start} → ${v.end} · reconstructed 16-point study`);
-      put('validation-status',`Historical analysis through ${v.end}. Forward outcomes reflect completed sessions only; missing scores are excluded.${latest.repair_metadata?.research_note?' '+latest.repair_metadata.research_note:''}`);
+      put('validation-status',`Historical analysis through ${v.end}. Forward outcomes reflect completed sessions only; missing scores are excluded.${latest.research_refresh_policy?' '+latest.research_refresh_policy:(latest.repair_metadata?.research_note?' '+latest.repair_metadata.research_note:'')}`);
       render();
     }catch(err){put('validation-status','Validation data unavailable: '+err.message+'. Your existing history and saved scores are unaffected.');}
   }
