@@ -1,6 +1,6 @@
 {
   "session": "2026-12-04",
-  "generated_at": "2026-12-04T21:44:30.683807+00:00",
+  "generated_at": "2026-12-04T23:38:20.188851+00:00",
   "model_version": "16-point-health-v2-macd-neutral-6-10",
   "mode": "LIVE AUTOMATED / PARTIAL WHEN FEEDS MISSING",
   "method": "Daily-bar port of Thinkorswim rules; not a live brokerage feed",
@@ -68,58 +68,58 @@
     },
     "nasdaq100": {
       "score": {
-        "bearish": 6,
+        "bearish": 7,
         "possible_max": 7,
         "health": 9,
-        "health_max": 10,
+        "health_max": 9,
         "total": 16,
-        "available": 15,
-        "missing": 1,
+        "available": 16,
+        "missing": 0,
         "regime": "NEUTRAL",
-        "complete": false
+        "complete": true
       },
       "legacy_14": {
-        "bearish": 6,
+        "bearish": 7,
         "possible_max": 7,
         "health": 7,
-        "health_max": 8,
+        "health_max": 7,
         "total": 14,
-        "available": 13,
-        "missing": 1,
+        "available": 14,
+        "missing": 0,
         "regime": "CAUTION",
-        "complete": false
+        "complete": true
       },
       "legacy_15": {
-        "bearish": 6,
+        "bearish": 7,
         "possible_max": 7,
         "health": 8,
-        "health_max": 9,
+        "health_max": 8,
         "total": 15,
-        "available": 14,
-        "missing": 1,
+        "available": 15,
+        "missing": 0,
         "regime": "NEUTRAL",
-        "complete": false
+        "complete": true
       },
       "momentum": {
-        "d1": 1,
-        "d5": -3,
+        "d1": 2,
+        "d5": -2,
         "state": "IMPROVING",
         "d1_range": [
-          1,
+          2,
           2
         ],
         "d5_range": [
-          -3,
+          -2,
           -2
         ],
-        "partial": true
+        "partial": false
       },
       "confirmation": {
-        "confirmed": 2,
-        "available": 3,
+        "confirmed": 3,
+        "available": 4,
         "total": 4,
         "components": {
-          "volatility": null,
+          "volatility": true,
           "credit": true,
           "breadth": false,
           "price": true
@@ -137,11 +137,11 @@
       "source": "Cboe historical; Yahoo fallback on missing dates (VIX)"
     },
     "vxn": {
-      "state": "na",
-      "label": "N/A",
-      "value": null,
-      "note": "Market data unavailable or stale",
-      "source": "Cboe historical; Yahoo fallback on missing dates (VXN)"
+      "state": "bear",
+      "label": "BEARISH",
+      "value": 30.33,
+      "note": "Spot implied volatility",
+      "source": "Cboe official historical CSV: VXN"
     },
     "oil": {
       "state": "bull",
@@ -455,8 +455,8 @@
             "kind": "other"
           }
         ],
-        "compared": 9,
-        "skipped": 1,
+        "compared": 10,
+        "skipped": 0,
         "total": 10
       }
     },
@@ -684,8 +684,8 @@
       "sp": 7,
       "sp_available": 16,
       "sp_max": 7,
-      "nd": 6,
-      "nd_available": 15,
+      "nd": 7,
+      "nd_available": 16,
       "nd_max": 7
     }
   ],
@@ -6383,12 +6383,12 @@
         "status": "same_date_observation"
       },
       "VXN": {
-        "provider": "Cboe historical; Yahoo fallback on missing dates (VXN)",
+        "provider": "Cboe official historical CSV: VXN",
         "requested_session": "2026-12-04",
-        "observation_session": null,
+        "observation_session": "2026-12-04",
         "previous_observation_session": "2026-12-03",
-        "latest_vendor_session": "2026-12-03",
-        "status": "missing_for_session"
+        "latest_vendor_session": "2026-12-04",
+        "status": "same_date_observation"
       },
       "VIX3M": {
         "provider": "Yahoo fallback (unofficial)",
@@ -6536,8 +6536,8 @@
       "latest_session": "2026-12-04"
     },
     "VXN": {
-      "provider": "Cboe historical; Yahoo fallback on missing dates (VXN)",
-      "latest_session": "2026-12-03"
+      "provider": "Cboe official historical CSV: VXN",
+      "latest_session": "2026-12-04"
     },
     "VIX3M": {
       "provider": "Cboe historical; Yahoo fallback on missing dates (VIX3M)",
@@ -15332,8 +15332,8 @@
                 "latest_session": "2026-12-04"
               },
               "VXN": {
-                "provider": "Cboe historical; Yahoo fallback on missing dates (VXN)",
-                "latest_session": "2026-12-03"
+                "provider": "Cboe official historical CSV: VXN",
+                "latest_session": "2026-12-04"
               },
               "VIX3M": {
                 "provider": "Cboe historical; Yahoo fallback on missing dates (VIX3M)",
@@ -15516,12 +15516,12 @@
                   "status": "same_date_observation"
                 },
                 "VXN": {
-                  "provider": "Cboe historical; Yahoo fallback on missing dates (VXN)",
+                  "provider": "Cboe official historical CSV: VXN",
                   "requested_session": "2026-12-04",
-                  "observation_session": null,
+                  "observation_session": "2026-12-04",
                   "previous_observation_session": "2026-12-03",
-                  "latest_vendor_session": "2026-12-03",
-                  "status": "missing_for_session"
+                  "latest_vendor_session": "2026-12-04",
+                  "status": "same_date_observation"
                 },
                 "VIX3M": {
                   "provider": "Yahoo fallback (unofficial)",
@@ -15642,11 +15642,11 @@
                 "source": "Cboe historical; Yahoo fallback on missing dates (VIX3M)"
               },
               "vxn": {
-                "state": "na",
-                "label": "N/A",
-                "value": null,
-                "note": "Market data unavailable or stale",
-                "source": "Cboe historical; Yahoo fallback on missing dates (VXN)"
+                "state": "bear",
+                "label": "BEARISH",
+                "value": 30.33,
+                "note": "Spot implied volatility",
+                "source": "Cboe official historical CSV: VXN"
               },
               "nd_def": {
                 "state": "bear",
@@ -15845,8 +15845,8 @@
                 "latest_session": "2026-12-04"
               },
               "VXN": {
-                "provider": "Cboe historical; Yahoo fallback on missing dates (VXN)",
-                "latest_session": "2026-12-03"
+                "provider": "Cboe official historical CSV: VXN",
+                "latest_session": "2026-12-04"
               },
               "VIX3M": {
                 "provider": "Cboe historical; Yahoo fallback on missing dates (VIX3M)",
@@ -15874,7 +15874,7 @@
               "Public redistribution or display of vendor price data may require permission. Dashboard displays derived states, not full raw histories."
             ],
             "confirmation_components": {
-              "volatility": null,
+              "volatility": true,
               "credit": true,
               "breadth": false,
               "price": true
@@ -16029,12 +16029,12 @@
                   "status": "same_date_observation"
                 },
                 "VXN": {
-                  "provider": "Cboe historical; Yahoo fallback on missing dates (VXN)",
+                  "provider": "Cboe official historical CSV: VXN",
                   "requested_session": "2026-12-04",
-                  "observation_session": null,
+                  "observation_session": "2026-12-04",
                   "previous_observation_session": "2026-12-03",
-                  "latest_vendor_session": "2026-12-03",
-                  "status": "missing_for_session"
+                  "latest_vendor_session": "2026-12-04",
+                  "status": "same_date_observation"
                 },
                 "VIX3M": {
                   "provider": "Yahoo fallback (unofficial)",
@@ -16083,31 +16083,31 @@
           "previous_close": 672.16,
           "close": 654.41,
           "price_change_pct": -2.64074,
-          "score": 6,
-          "available": 15,
+          "score": 7,
+          "available": 16,
           "total": 16,
-          "regime": "INCOMPLETE",
+          "regime": "NEUTRAL",
           "estimated_count": 1,
           "estimated_signals": [
             "nd_breadth1d"
           ],
           "trend_5d": "IMPROVING",
           "five_day_delta_range": [
-            -3,
+            -2,
             -2
           ],
           "confirmation": {
-            "confirmed": 2,
-            "available": 3,
+            "confirmed": 3,
+            "available": 4,
             "total": 4
           },
           "swing": "SELECTIVE",
-          "previous_score": null,
-          "score_delta_1d": null,
-          "previous_regime": "incomplete",
-          "risk_transition": "uncertain",
-          "price_risk_status": "uncertain",
-          "price_risk_label": "Score incomplete \u2014 no confirmed alert"
+          "previous_score": 5,
+          "score_delta_1d": 2,
+          "previous_regime": "RISK-ON",
+          "risk_transition": "changed",
+          "price_risk_status": "watch",
+          "price_risk_label": "Large price move \u00b7 Neutral regime"
         },
         "signal_changes": {
           "status": "complete",
@@ -16201,8 +16201,15 @@
             }
           }
         },
-        "spy_qqq_divergence": "uncertain"
+        "spy_qqq_divergence": "none"
       }
     ]
+  },
+  "repair_metadata": {
+    "kind": "single_missing_vxn",
+    "session": "2026-12-04",
+    "original_generated_at": "2026-12-04T21:44:30.683807+00:00",
+    "source": "Cboe official historical CSV: VXN",
+    "research_note": "Archived research preserved; refreshed separately from daily collection."
   }
 }
