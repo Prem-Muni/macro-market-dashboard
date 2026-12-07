@@ -1,6 +1,6 @@
 {
-  "session": "2026-12-04",
-  "requested_at": "2026-12-04T17:37:43-06:00",
+  "session": "2026-12-07",
+  "requested_at": "2026-12-07T15:43:11-06:00",
   "source": "independent-watchdog",
-  "reason": "incomplete"
+  "reason": "stale/incomplete"
 }
