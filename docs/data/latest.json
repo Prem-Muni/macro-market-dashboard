@@ -1,27 +1,27 @@
 {
-  "session": "2026-12-22",
-  "generated_at": "2026-12-22T21:39:05.913994+00:00",
+  "session": "2026-12-23",
+  "generated_at": "2026-12-23T21:38:57.238788+00:00",
   "model_version": "16-point-health-v2-macd-neutral-6-10",
   "mode": "LIVE AUTOMATED / PARTIAL WHEN FEEDS MISSING",
   "method": "Daily-bar port of Thinkorswim rules; not a live brokerage feed",
   "markets": {
     "sp500": {
       "score": {
-        "bearish": 7,
-        "possible_max": 7,
-        "health": 9,
-        "health_max": 9,
+        "bearish": 5,
+        "possible_max": 5,
+        "health": 11,
+        "health_max": 11,
         "total": 16,
         "available": 16,
         "missing": 0,
-        "regime": "NEUTRAL",
+        "regime": "RISK-ON",
         "complete": true
       },
       "legacy_14": {
-        "bearish": 7,
-        "possible_max": 7,
-        "health": 7,
-        "health_max": 7,
+        "bearish": 5,
+        "possible_max": 5,
+        "health": 9,
+        "health_max": 9,
         "total": 14,
         "available": 14,
         "missing": 0,
@@ -29,10 +29,10 @@
         "complete": true
       },
       "legacy_15": {
-        "bearish": 7,
-        "possible_max": 7,
-        "health": 8,
-        "health_max": 8,
+        "bearish": 5,
+        "possible_max": 5,
+        "health": 10,
+        "health_max": 10,
         "total": 15,
         "available": 15,
         "missing": 0,
@@ -40,16 +40,16 @@
         "complete": true
       },
       "momentum": {
-        "d1": 2,
-        "d5": -2,
+        "d1": 0,
+        "d5": -4,
         "state": "IMPROVING",
         "d1_range": [
-          2,
-          2
+          0,
+          0
         ],
         "d5_range": [
-          -2,
-          -2
+          -4,
+          -4
         ],
         "partial": false
       },
@@ -68,21 +68,21 @@
     },
     "nasdaq100": {
       "score": {
-        "bearish": 7,
-        "possible_max": 7,
-        "health": 9,
-        "health_max": 9,
+        "bearish": 5,
+        "possible_max": 5,
+        "health": 11,
+        "health_max": 11,
         "total": 16,
         "available": 16,
         "missing": 0,
-        "regime": "NEUTRAL",
+        "regime": "RISK-ON",
         "complete": true
       },
       "legacy_14": {
-        "bearish": 7,
-        "possible_max": 7,
-        "health": 7,
-        "health_max": 7,
+        "bearish": 5,
+        "possible_max": 5,
+        "health": 9,
+        "health_max": 9,
         "total": 14,
         "available": 14,
         "missing": 0,
@@ -90,10 +90,10 @@
         "complete": true
       },
       "legacy_15": {
-        "bearish": 7,
-        "possible_max": 7,
-        "health": 8,
-        "health_max": 8,
+        "bearish": 5,
+        "possible_max": 5,
+        "health": 10,
+        "health_max": 10,
         "total": 15,
         "available": 15,
         "missing": 0,
@@ -101,16 +101,16 @@
         "complete": true
       },
       "momentum": {
-        "d1": 2,
-        "d5": -2,
+        "d1": 0,
+        "d5": -4,
         "state": "IMPROVING",
         "d1_range": [
-          2,
-          2
+          0,
+          0
         ],
         "d5_range": [
-          -2,
-          -2
+          -4,
+          -4
         ],
         "partial": false
       },
@@ -130,45 +130,45 @@
   },
   "signals": {
     "vix": {
-      "state": "warn",
-      "label": "CAUTION",
-      "value": 17.35,
+      "state": "bull",
+      "label": "BULLISH",
+      "value": 15.68,
       "note": "Spot implied volatility",
       "source": "Cboe historical; Yahoo fallback on missing dates (VIX)"
     },
     "vxn": {
       "state": "warn",
       "label": "CAUTION",
-      "value": 23.72,
+      "value": 21.07,
       "note": "Spot implied volatility",
       "source": "Cboe historical; Yahoo fallback on missing dates (VXN)"
     },
     "oil": {
-      "state": "bear",
-      "label": "BEARISH",
+      "state": "bull",
+      "label": "BULLISH",
       "value": null,
       "note": "Daily direction vs SPY",
       "source": "Yahoo Finance via yfinance (unofficial): CL=F"
     },
     "usd": {
-      "state": "bull",
-      "label": "BULLISH DIV",
+      "state": "bear",
+      "label": "BEARISH DIV",
       "value": null,
       "note": "Daily direction vs SPY",
       "source": "Yahoo Finance via yfinance (unofficial): DX-Y.NYB"
     },
     "tnx": {
       "state": "bear",
-      "label": "BEARISH",
+      "label": "BEARISH DIV",
       "value": null,
       "note": "Daily direction vs SPY",
       "source": "Yahoo Finance via yfinance (unofficial): ^TNX"
     },
     "credit": {
-      "state": "bear",
-      "label": "BEARISH",
+      "state": "bull",
+      "label": "BULLISH",
       "value": null,
-      "note": "HYG daily return below IEF",
+      "note": "HYG daily return at least IEF",
       "source": "HYG / IEF"
     },
     "copper": {
@@ -181,7 +181,7 @@
     "vix_curve": {
       "state": "bull",
       "label": "CONTANGO",
-      "value": 0.862,
+      "value": 0.818,
       "note": "VIX / VIX3M implied-volatility ratio",
       "source": "Cboe historical; Yahoo fallback on missing dates (VIX3M)"
     },
@@ -214,17 +214,17 @@
       "source": "XLE"
     },
     "sp_smh": {
-      "state": "bear",
-      "label": "BEARISH DIV",
+      "state": "bull",
+      "label": "BULLISH",
       "value": null,
-      "note": "SMH below 20D EMA",
+      "note": "SMH trend and ratio favorable",
       "source": "SMH"
     },
     "nd_smh": {
-      "state": "bear",
-      "label": "BEARISH DIV",
+      "state": "warn",
+      "label": "LAGGING",
       "value": null,
-      "note": "SMH below 20D EMA",
+      "note": "SMH relative ratio below 15D average",
       "source": "SMH"
     },
     "spy_trend": {
@@ -244,127 +244,134 @@
     "sp_rsi14": {
       "state": "warn",
       "label": "CAUTION",
-      "value": 51.837,
+      "value": 54.376,
       "note": "Wilder RSI(14): <45 bearish; 45-55 caution; >55 bullish; overbought is not automatically bearish",
       "source": "SPY EOD close"
     },
     "nd_rsi14": {
-      "state": "warn",
-      "label": "CAUTION",
-      "value": 53.032,
+      "state": "bull",
+      "label": "BULLISH",
+      "value": 55.915,
       "note": "Wilder RSI(14): <45 bearish; 45-55 caution; >55 bullish; overbought is not automatically bearish",
       "source": "QQQ EOD close"
     },
     "sp_macd": {
       "state": "bull",
       "label": "BULLISH",
-      "value": 3.053,
+      "value": 3.419,
       "note": "Daily MACD line minus signal line; >=0 earns one Market Health point; <0 earns zero",
       "source": "SPY EOD close \u00b7 EMA(12,26,9)"
     },
     "nd_macd": {
       "state": "bull",
       "label": "BULLISH",
-      "value": 5.402,
+      "value": 5.917,
       "note": "Daily MACD line minus signal line; >=0 earns one Market Health point; <0 earns zero",
       "source": "QQQ EOD close \u00b7 EMA(12,26,9)"
     },
     "rsp_spy": {
       "state": "bear",
       "label": "BEARISH",
-      "value": -1.392,
+      "value": -1.453,
       "note": "Ratio vs 10D SMA; \u00b10.25% neutral band",
       "source": "RSP/SPY"
     },
     "iwm_spy": {
       "state": "bear",
       "label": "BEARISH",
-      "value": -1.716,
+      "value": -2.014,
       "note": "Ratio vs 10D SMA; \u00b10.25% neutral band",
       "source": "IWM/SPY"
     },
     "qqqe_qqq": {
       "state": "bear",
       "label": "BEARISH",
-      "value": -1.054,
+      "value": -1.337,
       "note": "Ratio vs 10D SMA; \u00b10.25% neutral band",
       "source": "QQQE/QQQ"
     },
     "iwm_qqq": {
       "state": "bear",
       "label": "BEARISH",
-      "value": -2.116,
+      "value": -2.778,
       "note": "Ratio vs 10D SMA; \u00b10.25% neutral band",
       "source": "IWM/QQQ"
     },
     "sp_breadth1d": {
       "state": "bull",
       "label": "EXPANDING",
-      "value": 1.2,
+      "value": 3.0,
       "note": "1D change in % of SPX constituents above 200D SMA; pp",
       "source": "EXPERIMENTAL constituent estimate; current Wikipedia membership; unofficial adjusted stock closes; 99.4% coverage"
     },
     "sp_breadth5d": {
       "state": "bull",
       "label": "EXPANDING",
-      "value": 11.0,
+      "value": 12.8,
       "note": "5D change, percentage points",
       "source": "EXPERIMENTAL constituent estimate; current Wikipedia membership; unofficial adjusted stock closes; 99.4% coverage"
     },
     "sp_breadth200": {
       "state": "warn",
       "label": "CAUTION",
-      "value": 55.6,
+      "value": 57.8,
       "note": "Current % of SPX constituents above own 200D SMA",
       "source": "EXPERIMENTAL constituent estimate; current Wikipedia membership; unofficial adjusted stock closes; 99.4% coverage"
     },
     "nd_breadth1d": {
-      "state": "warn",
-      "label": "STABLE",
-      "value": 50.0,
+      "state": "bull",
+      "label": "EXPANDING",
+      "value": 57.143,
       "note": "Today's advancing share % (not SPX 200D breadth)",
       "source": "EXPERIMENTAL constituent estimate; current Wikipedia membership; unofficial adjusted stock closes; 97.0% coverage"
     },
     "nd_breadth5d": {
       "state": "bull",
       "label": "EXPANDING",
-      "value": 31.765,
+      "value": 33.194,
       "note": "Change in average advancing share between adjacent 5D windows; pp",
       "source": "EXPERIMENTAL constituent estimate; current Wikipedia membership; unofficial adjusted stock closes; 97.0% coverage"
     }
   },
   "signal_changes": {
     "from_session": "2026-12-21",
-    "to_session": "2026-12-22",
+    "to_session": "2026-12-23",
     "groups": {
       "shared": {
         "new_bearish": [
           {
-            "key": "credit",
-            "label": "Credit HYG/IEF",
+            "key": "usd",
+            "label": "US Dollar",
             "before": "BULLISH",
-            "after": "BEARISH",
+            "after": "BEARISH DIV",
             "kind": "new_bearish"
           }
         ],
-        "eased": [],
+        "eased": [
+          {
+            "key": "oil",
+            "label": "Crude Oil",
+            "before": "BEARISH DIV",
+            "after": "BULLISH",
+            "kind": "eased"
+          }
+        ],
         "other": [],
         "compared": 6,
         "skipped": 0,
         "total": 6
       },
       "sp": {
-        "new_bearish": [
-          {
-            "key": "sp_smh",
-            "label": "SMH/SPY",
-            "before": "BULLISH",
-            "after": "BEARISH DIV",
-            "kind": "new_bearish"
-          }
-        ],
+        "new_bearish": [],
         "eased": [],
         "other": [
+          {
+            "key": "vix",
+            "label": "VIX",
+            "before": "CAUTION",
+            "after": "BULLISH",
+            "kind": "other"
+          },
           {
             "key": "sp_def",
             "label": "Defensives/SPY",
@@ -378,15 +385,7 @@
         "total": 10
       },
       "nd": {
-        "new_bearish": [
-          {
-            "key": "nd_smh",
-            "label": "SMH/QQQ",
-            "before": "BULLISH",
-            "after": "BEARISH DIV",
-            "kind": "new_bearish"
-          }
-        ],
+        "new_bearish": [],
         "eased": [],
         "other": [
           {
@@ -397,10 +396,17 @@
             "kind": "other"
           },
           {
-            "key": "nd_rsi14",
-            "label": "QQQ RSI (14)",
+            "key": "nd_smh",
+            "label": "SMH/QQQ",
             "before": "BULLISH",
-            "after": "CAUTION",
+            "after": "LAGGING",
+            "kind": "other"
+          },
+          {
+            "key": "nd_breadth1d",
+            "label": "Nasdaq Breadth 1D",
+            "before": "STABLE",
+            "after": "EXPANDING",
             "kind": "other"
           }
         ],
@@ -410,86 +416,87 @@
       }
     },
     "by_key": {
-      "credit": "new_bearish",
+      "oil": "eased",
+      "usd": "new_bearish",
+      "vix": "other",
       "sp_def": "other",
-      "sp_smh": "new_bearish",
       "nd_def": "other",
-      "nd_smh": "new_bearish",
-      "nd_rsi14": "other"
+      "nd_smh": "other",
+      "nd_breadth1d": "other"
     }
   },
   "moving_averages": {
     "spy": {
       "symbol": "SPY",
-      "as_of": "2026-12-22",
-      "close": 728.7,
+      "as_of": "2026-12-23",
+      "close": 734.44,
       "averages": {
         "5": {
-          "value": 720.572,
-          "distance_pct": 1.13,
+          "value": 721.72,
+          "distance_pct": 1.76,
           "state": "BULLISH"
         },
         "20": {
-          "value": 720.49,
-          "distance_pct": 1.14,
+          "value": 720.777,
+          "distance_pct": 1.9,
           "state": "BULLISH"
         },
         "50": {
-          "value": 740.069,
-          "distance_pct": -1.54,
+          "value": 740.183,
+          "distance_pct": -0.78,
           "state": "BEARISH"
         },
         "100": {
-          "value": 754.132,
-          "distance_pct": -3.37,
+          "value": 754.19,
+          "distance_pct": -2.62,
           "state": "BEARISH"
         },
         "200": {
-          "value": 736.432,
-          "distance_pct": -1.05,
+          "value": 736.461,
+          "distance_pct": -0.27,
           "state": "BEARISH"
         }
       },
       "rsi": {
         "period": 14,
-        "value": 51.84,
+        "value": 54.38,
         "state": "NEUTRAL"
       }
     },
     "qqq": {
       "symbol": "QQQ",
-      "as_of": "2026-12-22",
-      "close": 669.19,
+      "as_of": "2026-12-23",
+      "close": 677.26,
       "averages": {
         "5": {
-          "value": 666.282,
-          "distance_pct": 0.44,
+          "value": 667.896,
+          "distance_pct": 1.4,
           "state": "BULLISH"
         },
         "20": {
-          "value": 652.725,
-          "distance_pct": 2.52,
+          "value": 653.128,
+          "distance_pct": 3.69,
           "state": "BULLISH"
         },
         "50": {
-          "value": 675.13,
-          "distance_pct": -0.88,
-          "state": "BEARISH"
+          "value": 675.292,
+          "distance_pct": 0.29,
+          "state": "BULLISH"
         },
         "100": {
-          "value": 700.407,
-          "distance_pct": -4.46,
+          "value": 700.488,
+          "distance_pct": -3.32,
           "state": "BEARISH"
         },
         "200": {
-          "value": 687.839,
-          "distance_pct": -2.71,
+          "value": 687.88,
+          "distance_pct": -1.54,
           "state": "BEARISH"
         }
       },
       "rsi": {
         "period": 14,
-        "value": 53.03,
+        "value": 55.92,
         "state": "NEUTRAL"
       }
     }
@@ -622,13 +629,13 @@
       "nd_max": 5
     },
     {
-      "date": "2026-12-22",
-      "sp": 7,
+      "date": "2026-12-23",
+      "sp": 5,
       "sp_available": 16,
-      "sp_max": 7,
-      "nd": 7,
+      "sp_max": 5,
+      "nd": 5,
       "nd_available": 16,
-      "nd_max": 7
+      "nd_max": 5
     }
   ],
   "backtest": {
@@ -6134,18 +6141,18 @@
   "research_as_of": "2026-11-27",
   "research_refresh_policy": "Archived study; refreshed separately, not by the daily market feed.",
   "price_moves": {
-    "session": "2026-12-22",
+    "session": "2026-12-23",
     "previous_session": "2026-12-21",
     "status": "complete",
     "spy": {
       "previous_close": 731.47998,
-      "close": 728.700012,
-      "change_pct": -0.38005
+      "close": 734.440002,
+      "change_pct": 0.40466
     },
     "qqq": {
       "previous_close": 677.98999,
-      "close": 669.190002,
-      "change_pct": -1.29795
+      "close": 677.26001,
+      "change_pct": -0.10767
     }
   },
   "daily_macd": {
@@ -6157,211 +6164,211 @@
     "source": "unadjusted SPY/QQQ daily closes, same sessions as scored EOD model",
     "scored": true,
     "spy": {
-      "as_of": "2026-12-22",
+      "as_of": "2026-12-23",
       "status": "complete",
-      "macd": -5.46863,
-      "signal": -8.52131,
-      "histogram": 3.05268,
+      "macd": -5.01074,
+      "signal": -8.42973,
+      "histogram": 3.41899,
       "relation": "above",
       "crossover": "none"
     },
     "qqq": {
-      "as_of": "2026-12-22",
+      "as_of": "2026-12-23",
       "status": "complete",
-      "macd": -2.04582,
-      "signal": -7.44776,
-      "histogram": 5.40194,
+      "macd": -1.40206,
+      "signal": -7.319,
+      "histogram": 5.91695,
       "relation": "above",
       "crossover": "none"
     }
   },
   "source_audit": {
     "version": 1,
-    "session": "2026-12-22",
+    "session": "2026-12-23",
     "previous_session": "2026-12-21",
     "observations": {
       "SPY": {
         "provider": "Yahoo Finance via yfinance (unofficial): SPY",
-        "requested_session": "2026-12-22",
-        "observation_session": "2026-12-22",
+        "requested_session": "2026-12-23",
+        "observation_session": "2026-12-23",
         "previous_observation_session": "2026-12-21",
-        "latest_vendor_session": "2026-12-22",
+        "latest_vendor_session": "2026-12-23",
         "status": "same_date_observation"
       },
       "QQQ": {
         "provider": "Yahoo Finance via yfinance (unofficial): QQQ",
-        "requested_session": "2026-12-22",
-        "observation_session": "2026-12-22",
+        "requested_session": "2026-12-23",
+        "observation_session": "2026-12-23",
         "previous_observation_session": "2026-12-21",
-        "latest_vendor_session": "2026-12-22",
+        "latest_vendor_session": "2026-12-23",
         "status": "same_date_observation"
       },
       "RSP": {
         "provider": "Yahoo Finance via yfinance (unofficial): RSP",
-        "requested_session": "2026-12-22",
-        "observation_session": "2026-12-22",
+        "requested_session": "2026-12-23",
+        "observation_session": "2026-12-23",
         "previous_observation_session": "2026-12-21",
-        "latest_vendor_session": "2026-12-22",
+        "latest_vendor_session": "2026-12-23",
         "status": "same_date_observation"
       },
       "QQQE": {
         "provider": "Yahoo Finance via yfinance (unofficial): QQQE",
-        "requested_session": "2026-12-22",
-        "observation_session": "2026-12-22",
+        "requested_session": "2026-12-23",
+        "observation_session": "2026-12-23",
         "previous_observation_session": "2026-12-21",
-        "latest_vendor_session": "2026-12-22",
+        "latest_vendor_session": "2026-12-23",
         "status": "same_date_observation"
       },
       "IWM": {
         "provider": "Yahoo Finance via yfinance (unofficial): IWM",
-        "requested_session": "2026-12-22",
-        "observation_session": "2026-12-22",
+        "requested_session": "2026-12-23",
+        "observation_session": "2026-12-23",
         "previous_observation_session": "2026-12-21",
-        "latest_vendor_session": "2026-12-22",
+        "latest_vendor_session": "2026-12-23",
         "status": "same_date_observation"
       },
       "SMH": {
         "provider": "Yahoo Finance via yfinance (unofficial): SMH",
-        "requested_session": "2026-12-22",
-        "observation_session": "2026-12-22",
+        "requested_session": "2026-12-23",
+        "observation_session": "2026-12-23",
         "previous_observation_session": "2026-12-21",
-        "latest_vendor_session": "2026-12-22",
+        "latest_vendor_session": "2026-12-23",
         "status": "same_date_observation"
       },
       "XLE": {
         "provider": "Yahoo Finance via yfinance (unofficial): XLE",
-        "requested_session": "2026-12-22",
-        "observation_session": "2026-12-22",
+        "requested_session": "2026-12-23",
+        "observation_session": "2026-12-23",
         "previous_observation_session": "2026-12-21",
-        "latest_vendor_session": "2026-12-22",
+        "latest_vendor_session": "2026-12-23",
         "status": "same_date_observation"
       },
       "XLP": {
         "provider": "Yahoo Finance via yfinance (unofficial): XLP",
-        "requested_session": "2026-12-22",
-        "observation_session": "2026-12-22",
+        "requested_session": "2026-12-23",
+        "observation_session": "2026-12-23",
         "previous_observation_session": "2026-12-21",
-        "latest_vendor_session": "2026-12-22",
+        "latest_vendor_session": "2026-12-23",
         "status": "same_date_observation"
       },
       "XLV": {
         "provider": "Yahoo Finance via yfinance (unofficial): XLV",
-        "requested_session": "2026-12-22",
-        "observation_session": "2026-12-22",
+        "requested_session": "2026-12-23",
+        "observation_session": "2026-12-23",
         "previous_observation_session": "2026-12-21",
-        "latest_vendor_session": "2026-12-22",
+        "latest_vendor_session": "2026-12-23",
         "status": "same_date_observation"
       },
       "XLU": {
         "provider": "Yahoo Finance via yfinance (unofficial): XLU",
-        "requested_session": "2026-12-22",
-        "observation_session": "2026-12-22",
+        "requested_session": "2026-12-23",
+        "observation_session": "2026-12-23",
         "previous_observation_session": "2026-12-21",
-        "latest_vendor_session": "2026-12-22",
+        "latest_vendor_session": "2026-12-23",
         "status": "same_date_observation"
       },
       "HYG": {
         "provider": "Yahoo Finance via yfinance (unofficial): HYG",
-        "requested_session": "2026-12-22",
-        "observation_session": "2026-12-22",
+        "requested_session": "2026-12-23",
+        "observation_session": "2026-12-23",
         "previous_observation_session": "2026-12-21",
-        "latest_vendor_session": "2026-12-22",
+        "latest_vendor_session": "2026-12-23",
         "status": "same_date_observation"
       },
       "IEF": {
         "provider": "Yahoo Finance via yfinance (unofficial): IEF",
-        "requested_session": "2026-12-22",
-        "observation_session": "2026-12-22",
+        "requested_session": "2026-12-23",
+        "observation_session": "2026-12-23",
         "previous_observation_session": "2026-12-21",
-        "latest_vendor_session": "2026-12-22",
+        "latest_vendor_session": "2026-12-23",
         "status": "same_date_observation"
       },
       "OIL": {
         "provider": "Yahoo Finance via yfinance (unofficial): CL=F",
-        "requested_session": "2026-12-22",
-        "observation_session": "2026-12-22",
+        "requested_session": "2026-12-23",
+        "observation_session": "2026-12-23",
         "previous_observation_session": "2026-12-21",
-        "latest_vendor_session": "2026-12-22",
+        "latest_vendor_session": "2026-12-23",
         "status": "same_date_observation",
-        "daily_change": 2.5799942016601562,
-        "change_pct": 3.14863818011851,
-        "direction": "up",
+        "daily_change": -0.75,
+        "change_pct": -0.9153038536169326,
+        "direction": "down",
         "settlement_verified": false
       },
       "COPPER": {
         "provider": "Yahoo Finance via yfinance (unofficial): HG=F",
-        "requested_session": "2026-12-22",
-        "observation_session": "2026-12-22",
+        "requested_session": "2026-12-23",
+        "observation_session": "2026-12-23",
         "previous_observation_session": "2026-12-21",
-        "latest_vendor_session": "2026-12-22",
+        "latest_vendor_session": "2026-12-23",
         "status": "same_date_observation",
-        "daily_change": 0.06349992752075195,
-        "change_pct": 1.1724506797967102,
+        "daily_change": 0.07800006866455078,
+        "change_pct": 1.440178549811039,
         "direction": "up",
         "settlement_verified": false
       },
       "USD": {
         "provider": "Yahoo Finance via yfinance (unofficial): DX-Y.NYB",
-        "requested_session": "2026-12-22",
-        "observation_session": "2026-12-22",
+        "requested_session": "2026-12-23",
+        "observation_session": "2026-12-23",
         "previous_observation_session": "2026-12-21",
-        "latest_vendor_session": "2026-12-22",
+        "latest_vendor_session": "2026-12-23",
         "status": "same_date_observation"
       },
       "TNX": {
         "provider": "Yahoo Finance via yfinance (unofficial): ^TNX",
-        "requested_session": "2026-12-22",
-        "observation_session": "2026-12-22",
+        "requested_session": "2026-12-23",
+        "observation_session": "2026-12-23",
         "previous_observation_session": "2026-12-21",
-        "latest_vendor_session": "2026-12-22",
+        "latest_vendor_session": "2026-12-23",
         "status": "same_date_observation"
       },
       "VIX": {
         "provider": "Yahoo fallback (unofficial)",
-        "requested_session": "2026-12-22",
-        "observation_session": "2026-12-22",
+        "requested_session": "2026-12-23",
+        "observation_session": "2026-12-23",
         "previous_observation_session": "2026-12-21",
-        "latest_vendor_session": "2026-12-22",
+        "latest_vendor_session": "2026-12-23",
         "status": "same_date_observation"
       },
       "VXN": {
         "provider": "Yahoo fallback (unofficial)",
-        "requested_session": "2026-12-22",
-        "observation_session": "2026-12-22",
+        "requested_session": "2026-12-23",
+        "observation_session": "2026-12-23",
         "previous_observation_session": "2026-12-21",
-        "latest_vendor_session": "2026-12-22",
+        "latest_vendor_session": "2026-12-23",
         "status": "same_date_observation"
       },
       "VIX3M": {
         "provider": "Yahoo fallback (unofficial)",
-        "requested_session": "2026-12-22",
-        "observation_session": "2026-12-22",
+        "requested_session": "2026-12-23",
+        "observation_session": "2026-12-23",
         "previous_observation_session": "2026-12-21",
-        "latest_vendor_session": "2026-12-22",
+        "latest_vendor_session": "2026-12-23",
         "status": "same_date_observation"
       },
       "SPX_BREADTH200": {
         "provider": "EXPERIMENTAL constituent estimate; current Wikipedia membership; unofficial adjusted stock closes; 99.4% coverage",
-        "requested_session": "2026-12-22",
-        "observation_session": "2026-12-22",
+        "requested_session": "2026-12-23",
+        "observation_session": "2026-12-23",
         "previous_observation_session": "2026-12-21",
-        "latest_vendor_session": "2026-12-22",
+        "latest_vendor_session": "2026-12-23",
         "status": "same_date_observation"
       },
       "NDX_ADV": {
         "provider": "EXPERIMENTAL constituent estimate; current Wikipedia membership; unofficial adjusted stock closes; 97.0% coverage",
-        "requested_session": "2026-12-22",
-        "observation_session": "2026-12-22",
+        "requested_session": "2026-12-23",
+        "observation_session": "2026-12-23",
         "previous_observation_session": "2026-12-21",
-        "latest_vendor_session": "2026-12-22",
+        "latest_vendor_session": "2026-12-23",
         "status": "same_date_observation"
       },
       "NDX_DECL": {
         "provider": "EXPERIMENTAL constituent estimate; current Wikipedia membership; unofficial adjusted stock closes; 97.0% coverage",
-        "requested_session": "2026-12-22",
-        "observation_session": "2026-12-22",
+        "requested_session": "2026-12-23",
+        "observation_session": "2026-12-23",
         "previous_observation_session": "2026-12-21",
-        "latest_vendor_session": "2026-12-22",
+        "latest_vendor_session": "2026-12-23",
         "status": "same_date_observation"
       }
     },
@@ -6407,91 +6414,91 @@
   "sources": {
     "SPY": {
       "provider": "Yahoo Finance via yfinance (unofficial): SPY",
-      "latest_session": "2026-12-22"
+      "latest_session": "2026-12-23"
     },
     "QQQ": {
       "provider": "Yahoo Finance via yfinance (unofficial): QQQ",
-      "latest_session": "2026-12-22"
+      "latest_session": "2026-12-23"
     },
     "RSP": {
       "provider": "Yahoo Finance via yfinance (unofficial): RSP",
-      "latest_session": "2026-12-22"
+      "latest_session": "2026-12-23"
     },
     "QQQE": {
       "provider": "Yahoo Finance via yfinance (unofficial): QQQE",
-      "latest_session": "2026-12-22"
+      "latest_session": "2026-12-23"
     },
     "IWM": {
       "provider": "Yahoo Finance via yfinance (unofficial): IWM",
-      "latest_session": "2026-12-22"
+      "latest_session": "2026-12-23"
     },
     "SMH": {
       "provider": "Yahoo Finance via yfinance (unofficial): SMH",
-      "latest_session": "2026-12-22"
+      "latest_session": "2026-12-23"
     },
     "XLE": {
       "provider": "Yahoo Finance via yfinance (unofficial): XLE",
-      "latest_session": "2026-12-22"
+      "latest_session": "2026-12-23"
     },
     "XLP": {
       "provider": "Yahoo Finance via yfinance (unofficial): XLP",
-      "latest_session": "2026-12-22"
+      "latest_session": "2026-12-23"
     },
     "XLV": {
       "provider": "Yahoo Finance via yfinance (unofficial): XLV",
-      "latest_session": "2026-12-22"
+      "latest_session": "2026-12-23"
     },
     "XLU": {
       "provider": "Yahoo Finance via yfinance (unofficial): XLU",
-      "latest_session": "2026-12-22"
+      "latest_session": "2026-12-23"
     },
     "HYG": {
       "provider": "Yahoo Finance via yfinance (unofficial): HYG",
-      "latest_session": "2026-12-22"
+      "latest_session": "2026-12-23"
     },
     "IEF": {
       "provider": "Yahoo Finance via yfinance (unofficial): IEF",
-      "latest_session": "2026-12-22"
+      "latest_session": "2026-12-23"
     },
     "OIL": {
       "provider": "Yahoo Finance via yfinance (unofficial): CL=F",
-      "latest_session": "2026-12-22"
+      "latest_session": "2026-12-23"
     },
     "COPPER": {
       "provider": "Yahoo Finance via yfinance (unofficial): HG=F",
-      "latest_session": "2026-12-22"
+      "latest_session": "2026-12-23"
     },
     "USD": {
       "provider": "Yahoo Finance via yfinance (unofficial): DX-Y.NYB",
-      "latest_session": "2026-12-22"
+      "latest_session": "2026-12-23"
     },
     "TNX": {
       "provider": "Yahoo Finance via yfinance (unofficial): ^TNX",
-      "latest_session": "2026-12-22"
+      "latest_session": "2026-12-23"
     },
     "VIX": {
       "provider": "Cboe historical; Yahoo fallback on missing dates (VIX)",
-      "latest_session": "2026-12-22"
+      "latest_session": "2026-12-23"
     },
     "VXN": {
       "provider": "Cboe historical; Yahoo fallback on missing dates (VXN)",
-      "latest_session": "2026-12-22"
+      "latest_session": "2026-12-23"
     },
     "VIX3M": {
       "provider": "Cboe historical; Yahoo fallback on missing dates (VIX3M)",
-      "latest_session": "2026-12-22"
+      "latest_session": "2026-12-23"
     },
     "SPX_BREADTH200": {
       "provider": "EXPERIMENTAL constituent estimate; current Wikipedia membership; unofficial adjusted stock closes; 99.4% coverage",
-      "latest_session": "2026-12-22"
+      "latest_session": "2026-12-23"
     },
     "NDX_ADV": {
       "provider": "EXPERIMENTAL constituent estimate; current Wikipedia membership; unofficial adjusted stock closes; 97.0% coverage",
-      "latest_session": "2026-12-22"
+      "latest_session": "2026-12-23"
     },
     "NDX_DECL": {
       "provider": "EXPERIMENTAL constituent estimate; current Wikipedia membership; unofficial adjusted stock closes; 97.0% coverage",
-      "latest_session": "2026-12-22"
+      "latest_session": "2026-12-23"
     }
   },
   "warnings": [
@@ -29396,6 +29403,1105 @@
                   "label": "QQQ RSI (14)",
                   "before": "BULLISH",
                   "after": "CAUTION"
+                }
+              ]
+            }
+          }
+        },
+        "spy_qqq_divergence": "none"
+      },
+      {
+        "session": "2026-12-23",
+        "previous_session": "2026-12-21",
+        "model": "16-point Market Health with scored MACD",
+        "spy": {
+          "metrics": {
+            "signals": {
+              "oil": {
+                "state": "bull",
+                "label": "BULLISH",
+                "value": null,
+                "note": "Daily direction vs SPY",
+                "source": "Yahoo Finance via yfinance (unofficial): CL=F"
+              },
+              "usd": {
+                "state": "bear",
+                "label": "BEARISH DIV",
+                "value": null,
+                "note": "Daily direction vs SPY",
+                "source": "Yahoo Finance via yfinance (unofficial): DX-Y.NYB"
+              },
+              "tnx": {
+                "state": "bear",
+                "label": "BEARISH DIV",
+                "value": null,
+                "note": "Daily direction vs SPY",
+                "source": "Yahoo Finance via yfinance (unofficial): ^TNX"
+              },
+              "credit": {
+                "state": "bull",
+                "label": "BULLISH",
+                "value": null,
+                "note": "HYG daily return at least IEF",
+                "source": "HYG / IEF"
+              },
+              "copper": {
+                "state": "bull",
+                "label": "BULLISH",
+                "value": null,
+                "note": "Daily copper change",
+                "source": "Yahoo Finance via yfinance (unofficial): HG=F"
+              },
+              "vix_curve": {
+                "state": "bull",
+                "label": "CONTANGO",
+                "value": 0.818,
+                "note": "VIX / VIX3M implied-volatility ratio",
+                "source": "Cboe historical; Yahoo fallback on missing dates (VIX3M)"
+              },
+              "vix": {
+                "state": "bull",
+                "label": "BULLISH",
+                "value": 15.68,
+                "note": "Spot implied volatility",
+                "source": "Cboe historical; Yahoo fallback on missing dates (VIX)"
+              },
+              "sp_def": {
+                "state": "warn",
+                "label": "CAUTION",
+                "value": null,
+                "note": "Defensives lead on 1D only",
+                "source": "XLP / XLV / XLU"
+              },
+              "sp_xle": {
+                "state": "bull",
+                "label": "BULLISH",
+                "value": null,
+                "note": "Benchmark leads 10D",
+                "source": "XLE"
+              },
+              "sp_smh": {
+                "state": "bull",
+                "label": "BULLISH",
+                "value": null,
+                "note": "SMH trend and ratio favorable",
+                "source": "SMH"
+              },
+              "spy_trend": {
+                "state": "bear",
+                "label": "BEARISH",
+                "value": null,
+                "note": "Below 200D SMA",
+                "source": "SPY"
+              },
+              "sp_rsi14": {
+                "state": "warn",
+                "label": "CAUTION",
+                "value": 54.376,
+                "note": "Wilder RSI(14): <45 bearish; 45-55 caution; >55 bullish; overbought is not automatically bearish",
+                "source": "SPY EOD close"
+              },
+              "rsp_spy": {
+                "state": "bear",
+                "label": "BEARISH",
+                "value": -1.453,
+                "note": "Ratio vs 10D SMA; \u00b10.25% neutral band",
+                "source": "RSP/SPY"
+              },
+              "iwm_spy": {
+                "state": "bear",
+                "label": "BEARISH",
+                "value": -2.014,
+                "note": "Ratio vs 10D SMA; \u00b10.25% neutral band",
+                "source": "IWM/SPY"
+              },
+              "sp_breadth1d": {
+                "state": "bull",
+                "label": "EXPANDING",
+                "value": 3.0,
+                "note": "1D change in % of SPX constituents above 200D SMA; pp",
+                "source": "EXPERIMENTAL constituent estimate; current Wikipedia membership; unofficial adjusted stock closes; 99.4% coverage"
+              },
+              "sp_macd": {
+                "state": "bull",
+                "label": "BULLISH",
+                "value": 3.419,
+                "note": "Daily MACD line minus signal line; >=0 earns one Market Health point; <0 earns zero",
+                "source": "SPY EOD close \u00b7 EMA(12,26,9)"
+              },
+              "sp_breadth5d": {
+                "state": "bull",
+                "label": "EXPANDING",
+                "value": 12.8,
+                "note": "5D change, percentage points",
+                "source": "EXPERIMENTAL constituent estimate; current Wikipedia membership; unofficial adjusted stock closes; 99.4% coverage"
+              },
+              "sp_breadth200": {
+                "state": "warn",
+                "label": "CAUTION",
+                "value": 57.8,
+                "note": "Current % of SPX constituents above own 200D SMA",
+                "source": "EXPERIMENTAL constituent estimate; current Wikipedia membership; unofficial adjusted stock closes; 99.4% coverage"
+              }
+            },
+            "names": {
+              "oil": "Crude Oil",
+              "usd": "US Dollar",
+              "tnx": "10Y Yield",
+              "credit": "Credit HYG/IEF",
+              "copper": "Copper",
+              "vix_curve": "VIX Curve",
+              "vix": "VIX",
+              "sp_def": "Defensives/SPY",
+              "sp_xle": "XLE/SPY",
+              "sp_smh": "SMH/SPY",
+              "spy_trend": "SPY Trend",
+              "sp_rsi14": "SPY RSI (14)",
+              "rsp_spy": "RSP/SPY",
+              "iwm_spy": "IWM/SPY",
+              "sp_breadth1d": "S&P Breadth 1D",
+              "sp_macd": "SPY MACD (12,26,9)",
+              "sp_breadth5d": "S&P Breadth 5D",
+              "sp_breadth200": "S&P Breadth 200D"
+            },
+            "moving_averages": {
+              "symbol": "SPY",
+              "as_of": "2026-12-23",
+              "close": 734.44,
+              "averages": {
+                "5": {
+                  "value": 721.72,
+                  "distance_pct": 1.76,
+                  "state": "BULLISH"
+                },
+                "20": {
+                  "value": 720.777,
+                  "distance_pct": 1.9,
+                  "state": "BULLISH"
+                },
+                "50": {
+                  "value": 740.183,
+                  "distance_pct": -0.78,
+                  "state": "BEARISH"
+                },
+                "100": {
+                  "value": 754.19,
+                  "distance_pct": -2.62,
+                  "state": "BEARISH"
+                },
+                "200": {
+                  "value": 736.461,
+                  "distance_pct": -0.27,
+                  "state": "BEARISH"
+                }
+              },
+              "rsi": {
+                "period": 14,
+                "value": 54.38,
+                "state": "NEUTRAL"
+              }
+            },
+            "sources": {
+              "SPY": {
+                "provider": "Yahoo Finance via yfinance (unofficial): SPY",
+                "latest_session": "2026-12-23"
+              },
+              "QQQ": {
+                "provider": "Yahoo Finance via yfinance (unofficial): QQQ",
+                "latest_session": "2026-12-23"
+              },
+              "RSP": {
+                "provider": "Yahoo Finance via yfinance (unofficial): RSP",
+                "latest_session": "2026-12-23"
+              },
+              "QQQE": {
+                "provider": "Yahoo Finance via yfinance (unofficial): QQQE",
+                "latest_session": "2026-12-23"
+              },
+              "IWM": {
+                "provider": "Yahoo Finance via yfinance (unofficial): IWM",
+                "latest_session": "2026-12-23"
+              },
+              "SMH": {
+                "provider": "Yahoo Finance via yfinance (unofficial): SMH",
+                "latest_session": "2026-12-23"
+              },
+              "XLE": {
+                "provider": "Yahoo Finance via yfinance (unofficial): XLE",
+                "latest_session": "2026-12-23"
+              },
+              "XLP": {
+                "provider": "Yahoo Finance via yfinance (unofficial): XLP",
+                "latest_session": "2026-12-23"
+              },
+              "XLV": {
+                "provider": "Yahoo Finance via yfinance (unofficial): XLV",
+                "latest_session": "2026-12-23"
+              },
+              "XLU": {
+                "provider": "Yahoo Finance via yfinance (unofficial): XLU",
+                "latest_session": "2026-12-23"
+              },
+              "HYG": {
+                "provider": "Yahoo Finance via yfinance (unofficial): HYG",
+                "latest_session": "2026-12-23"
+              },
+              "IEF": {
+                "provider": "Yahoo Finance via yfinance (unofficial): IEF",
+                "latest_session": "2026-12-23"
+              },
+              "OIL": {
+                "provider": "Yahoo Finance via yfinance (unofficial): CL=F",
+                "latest_session": "2026-12-23"
+              },
+              "COPPER": {
+                "provider": "Yahoo Finance via yfinance (unofficial): HG=F",
+                "latest_session": "2026-12-23"
+              },
+              "USD": {
+                "provider": "Yahoo Finance via yfinance (unofficial): DX-Y.NYB",
+                "latest_session": "2026-12-23"
+              },
+              "TNX": {
+                "provider": "Yahoo Finance via yfinance (unofficial): ^TNX",
+                "latest_session": "2026-12-23"
+              },
+              "VIX": {
+                "provider": "Cboe historical; Yahoo fallback on missing dates (VIX)",
+                "latest_session": "2026-12-23"
+              },
+              "VXN": {
+                "provider": "Cboe historical; Yahoo fallback on missing dates (VXN)",
+                "latest_session": "2026-12-23"
+              },
+              "VIX3M": {
+                "provider": "Cboe historical; Yahoo fallback on missing dates (VIX3M)",
+                "latest_session": "2026-12-23"
+              },
+              "SPX_BREADTH200": {
+                "provider": "EXPERIMENTAL constituent estimate; current Wikipedia membership; unofficial adjusted stock closes; 99.4% coverage",
+                "latest_session": "2026-12-23"
+              },
+              "NDX_ADV": {
+                "provider": "EXPERIMENTAL constituent estimate; current Wikipedia membership; unofficial adjusted stock closes; 97.0% coverage",
+                "latest_session": "2026-12-23"
+              },
+              "NDX_DECL": {
+                "provider": "EXPERIMENTAL constituent estimate; current Wikipedia membership; unofficial adjusted stock closes; 97.0% coverage",
+                "latest_session": "2026-12-23"
+              }
+            },
+            "warnings": [
+              "Breadth NDX100 validated recent-session constituent coverage: 97.0% (minimum 95%)",
+              "Breadth SP500 validated recent-session constituent coverage: 99.4% (minimum 95%)",
+              "Constituent breadth, when shown, is an ESTIMATE using current membership and adjusted closes; NOT a licensed S&P/Nasdaq benchmark series.",
+              "Unofficial price feeds can fail or change. Inspect N/A labels and actual session date.",
+              "Backtest uses reconstructed daily data and current constituent membership; historical breadth estimates are NOT point-in-time and may be survivorship-biased.",
+              "Public redistribution or display of vendor price data may require permission. Dashboard displays derived states, not full raw histories."
+            ],
+            "confirmation_components": {
+              "volatility": true,
+              "credit": true,
+              "breadth": true,
+              "price": true
+            },
+            "source_audit": {
+              "version": 1,
+              "session": "2026-12-23",
+              "previous_session": "2026-12-21",
+              "observations": {
+                "SPY": {
+                  "provider": "Yahoo Finance via yfinance (unofficial): SPY",
+                  "requested_session": "2026-12-23",
+                  "observation_session": "2026-12-23",
+                  "previous_observation_session": "2026-12-21",
+                  "latest_vendor_session": "2026-12-23",
+                  "status": "same_date_observation"
+                },
+                "QQQ": {
+                  "provider": "Yahoo Finance via yfinance (unofficial): QQQ",
+                  "requested_session": "2026-12-23",
+                  "observation_session": "2026-12-23",
+                  "previous_observation_session": "2026-12-21",
+                  "latest_vendor_session": "2026-12-23",
+                  "status": "same_date_observation"
+                },
+                "RSP": {
+                  "provider": "Yahoo Finance via yfinance (unofficial): RSP",
+                  "requested_session": "2026-12-23",
+                  "observation_session": "2026-12-23",
+                  "previous_observation_session": "2026-12-21",
+                  "latest_vendor_session": "2026-12-23",
+                  "status": "same_date_observation"
+                },
+                "QQQE": {
+                  "provider": "Yahoo Finance via yfinance (unofficial): QQQE",
+                  "requested_session": "2026-12-23",
+                  "observation_session": "2026-12-23",
+                  "previous_observation_session": "2026-12-21",
+                  "latest_vendor_session": "2026-12-23",
+                  "status": "same_date_observation"
+                },
+                "IWM": {
+                  "provider": "Yahoo Finance via yfinance (unofficial): IWM",
+                  "requested_session": "2026-12-23",
+                  "observation_session": "2026-12-23",
+                  "previous_observation_session": "2026-12-21",
+                  "latest_vendor_session": "2026-12-23",
+                  "status": "same_date_observation"
+                },
+                "SMH": {
+                  "provider": "Yahoo Finance via yfinance (unofficial): SMH",
+                  "requested_session": "2026-12-23",
+                  "observation_session": "2026-12-23",
+                  "previous_observation_session": "2026-12-21",
+                  "latest_vendor_session": "2026-12-23",
+                  "status": "same_date_observation"
+                },
+                "XLE": {
+                  "provider": "Yahoo Finance via yfinance (unofficial): XLE",
+                  "requested_session": "2026-12-23",
+                  "observation_session": "2026-12-23",
+                  "previous_observation_session": "2026-12-21",
+                  "latest_vendor_session": "2026-12-23",
+                  "status": "same_date_observation"
+                },
+                "XLP": {
+                  "provider": "Yahoo Finance via yfinance (unofficial): XLP",
+                  "requested_session": "2026-12-23",
+                  "observation_session": "2026-12-23",
+                  "previous_observation_session": "2026-12-21",
+                  "latest_vendor_session": "2026-12-23",
+                  "status": "same_date_observation"
+                },
+                "XLV": {
+                  "provider": "Yahoo Finance via yfinance (unofficial): XLV",
+                  "requested_session": "2026-12-23",
+                  "observation_session": "2026-12-23",
+                  "previous_observation_session": "2026-12-21",
+                  "latest_vendor_session": "2026-12-23",
+                  "status": "same_date_observation"
+                },
+                "XLU": {
+                  "provider": "Yahoo Finance via yfinance (unofficial): XLU",
+                  "requested_session": "2026-12-23",
+                  "observation_session": "2026-12-23",
+                  "previous_observation_session": "2026-12-21",
+                  "latest_vendor_session": "2026-12-23",
+                  "status": "same_date_observation"
+                },
+                "HYG": {
+                  "provider": "Yahoo Finance via yfinance (unofficial): HYG",
+                  "requested_session": "2026-12-23",
+                  "observation_session": "2026-12-23",
+                  "previous_observation_session": "2026-12-21",
+                  "latest_vendor_session": "2026-12-23",
+                  "status": "same_date_observation"
+                },
+                "IEF": {
+                  "provider": "Yahoo Finance via yfinance (unofficial): IEF",
+                  "requested_session": "2026-12-23",
+                  "observation_session": "2026-12-23",
+                  "previous_observation_session": "2026-12-21",
+                  "latest_vendor_session": "2026-12-23",
+                  "status": "same_date_observation"
+                },
+                "OIL": {
+                  "provider": "Yahoo Finance via yfinance (unofficial): CL=F",
+                  "requested_session": "2026-12-23",
+                  "observation_session": "2026-12-23",
+                  "previous_observation_session": "2026-12-21",
+                  "latest_vendor_session": "2026-12-23",
+                  "status": "same_date_observation",
+                  "daily_change": -0.75,
+                  "change_pct": -0.9153038536169326,
+                  "direction": "down",
+                  "settlement_verified": false
+                },
+                "COPPER": {
+                  "provider": "Yahoo Finance via yfinance (unofficial): HG=F",
+                  "requested_session": "2026-12-23",
+                  "observation_session": "2026-12-23",
+                  "previous_observation_session": "2026-12-21",
+                  "latest_vendor_session": "2026-12-23",
+                  "status": "same_date_observation",
+                  "daily_change": 0.07800006866455078,
+                  "change_pct": 1.440178549811039,
+                  "direction": "up",
+                  "settlement_verified": false
+                },
+                "USD": {
+                  "provider": "Yahoo Finance via yfinance (unofficial): DX-Y.NYB",
+                  "requested_session": "2026-12-23",
+                  "observation_session": "2026-12-23",
+                  "previous_observation_session": "2026-12-21",
+                  "latest_vendor_session": "2026-12-23",
+                  "status": "same_date_observation"
+                },
+                "TNX": {
+                  "provider": "Yahoo Finance via yfinance (unofficial): ^TNX",
+                  "requested_session": "2026-12-23",
+                  "observation_session": "2026-12-23",
+                  "previous_observation_session": "2026-12-21",
+                  "latest_vendor_session": "2026-12-23",
+                  "status": "same_date_observation"
+                },
+                "VIX": {
+                  "provider": "Yahoo fallback (unofficial)",
+                  "requested_session": "2026-12-23",
+                  "observation_session": "2026-12-23",
+                  "previous_observation_session": "2026-12-21",
+                  "latest_vendor_session": "2026-12-23",
+                  "status": "same_date_observation"
+                },
+                "VXN": {
+                  "provider": "Yahoo fallback (unofficial)",
+                  "requested_session": "2026-12-23",
+                  "observation_session": "2026-12-23",
+                  "previous_observation_session": "2026-12-21",
+                  "latest_vendor_session": "2026-12-23",
+                  "status": "same_date_observation"
+                },
+                "VIX3M": {
+                  "provider": "Yahoo fallback (unofficial)",
+                  "requested_session": "2026-12-23",
+                  "observation_session": "2026-12-23",
+                  "previous_observation_session": "2026-12-21",
+                  "latest_vendor_session": "2026-12-23",
+                  "status": "same_date_observation"
+                },
+                "SPX_BREADTH200": {
+                  "provider": "EXPERIMENTAL constituent estimate; current Wikipedia membership; unofficial adjusted stock closes; 99.4% coverage",
+                  "requested_session": "2026-12-23",
+                  "observation_session": "2026-12-23",
+                  "previous_observation_session": "2026-12-21",
+                  "latest_vendor_session": "2026-12-23",
+                  "status": "same_date_observation"
+                },
+                "NDX_ADV": {
+                  "provider": "EXPERIMENTAL constituent estimate; current Wikipedia membership; unofficial adjusted stock closes; 97.0% coverage",
+                  "requested_session": "2026-12-23",
+                  "observation_session": "2026-12-23",
+                  "previous_observation_session": "2026-12-21",
+                  "latest_vendor_session": "2026-12-23",
+                  "status": "same_date_observation"
+                },
+                "NDX_DECL": {
+                  "provider": "EXPERIMENTAL constituent estimate; current Wikipedia membership; unofficial adjusted stock closes; 97.0% coverage",
+                  "requested_session": "2026-12-23",
+                  "observation_session": "2026-12-23",
+                  "previous_observation_session": "2026-12-21",
+                  "latest_vendor_session": "2026-12-23",
+                  "status": "same_date_observation"
+                }
+              },
+              "method": "Same-date provider bars; futures session and settlement can differ from equities. Source provenance is not independent price verification.",
+              "early_equity_close": false
+            }
+          },
+          "macd_info": {
+            "macd": -5.01074,
+            "signal": -8.42973,
+            "histogram": 3.41899,
+            "relation": "above",
+            "crossover": "none"
+          },
+          "previous_close": 731.48,
+          "close": 734.44,
+          "price_change_pct": 0.40466,
+          "score": 5,
+          "available": 16,
+          "total": 16,
+          "regime": "RISK-ON",
+          "estimated_count": 1,
+          "estimated_signals": [
+            "sp_breadth1d"
+          ],
+          "trend_5d": "IMPROVING",
+          "five_day_delta_range": [
+            -4,
+            -4
+          ],
+          "confirmation": {
+            "confirmed": 4,
+            "available": 4,
+            "total": 4
+          },
+          "swing": "SELECTIVE",
+          "previous_score": 5,
+          "score_delta_1d": 0,
+          "previous_regime": "RISK-ON",
+          "risk_transition": "unchanged",
+          "price_risk_status": "none",
+          "price_risk_label": "No price/risk alert"
+        },
+        "qqq": {
+          "metrics": {
+            "signals": {
+              "oil": {
+                "state": "bull",
+                "label": "BULLISH",
+                "value": null,
+                "note": "Daily direction vs SPY",
+                "source": "Yahoo Finance via yfinance (unofficial): CL=F"
+              },
+              "usd": {
+                "state": "bear",
+                "label": "BEARISH DIV",
+                "value": null,
+                "note": "Daily direction vs SPY",
+                "source": "Yahoo Finance via yfinance (unofficial): DX-Y.NYB"
+              },
+              "tnx": {
+                "state": "bear",
+                "label": "BEARISH DIV",
+                "value": null,
+                "note": "Daily direction vs SPY",
+                "source": "Yahoo Finance via yfinance (unofficial): ^TNX"
+              },
+              "credit": {
+                "state": "bull",
+                "label": "BULLISH",
+                "value": null,
+                "note": "HYG daily return at least IEF",
+                "source": "HYG / IEF"
+              },
+              "copper": {
+                "state": "bull",
+                "label": "BULLISH",
+                "value": null,
+                "note": "Daily copper change",
+                "source": "Yahoo Finance via yfinance (unofficial): HG=F"
+              },
+              "vix_curve": {
+                "state": "bull",
+                "label": "CONTANGO",
+                "value": 0.818,
+                "note": "VIX / VIX3M implied-volatility ratio",
+                "source": "Cboe historical; Yahoo fallback on missing dates (VIX3M)"
+              },
+              "vxn": {
+                "state": "warn",
+                "label": "CAUTION",
+                "value": 21.07,
+                "note": "Spot implied volatility",
+                "source": "Cboe historical; Yahoo fallback on missing dates (VXN)"
+              },
+              "nd_def": {
+                "state": "warn",
+                "label": "CAUTION",
+                "value": null,
+                "note": "Defensives lead on 1D only",
+                "source": "XLP / XLV / XLU"
+              },
+              "nd_xle": {
+                "state": "bull",
+                "label": "BULLISH",
+                "value": null,
+                "note": "Benchmark leads 10D",
+                "source": "XLE"
+              },
+              "nd_smh": {
+                "state": "warn",
+                "label": "LAGGING",
+                "value": null,
+                "note": "SMH relative ratio below 15D average",
+                "source": "SMH"
+              },
+              "qqq_trend": {
+                "state": "bear",
+                "label": "BEARISH",
+                "value": null,
+                "note": "Below 200D SMA",
+                "source": "QQQ"
+              },
+              "nd_rsi14": {
+                "state": "bull",
+                "label": "BULLISH",
+                "value": 55.915,
+                "note": "Wilder RSI(14): <45 bearish; 45-55 caution; >55 bullish; overbought is not automatically bearish",
+                "source": "QQQ EOD close"
+              },
+              "qqqe_qqq": {
+                "state": "bear",
+                "label": "BEARISH",
+                "value": -1.337,
+                "note": "Ratio vs 10D SMA; \u00b10.25% neutral band",
+                "source": "QQQE/QQQ"
+              },
+              "iwm_qqq": {
+                "state": "bear",
+                "label": "BEARISH",
+                "value": -2.778,
+                "note": "Ratio vs 10D SMA; \u00b10.25% neutral band",
+                "source": "IWM/QQQ"
+              },
+              "nd_breadth1d": {
+                "state": "bull",
+                "label": "EXPANDING",
+                "value": 57.143,
+                "note": "Today's advancing share % (not SPX 200D breadth)",
+                "source": "EXPERIMENTAL constituent estimate; current Wikipedia membership; unofficial adjusted stock closes; 97.0% coverage"
+              },
+              "nd_macd": {
+                "state": "bull",
+                "label": "BULLISH",
+                "value": 5.917,
+                "note": "Daily MACD line minus signal line; >=0 earns one Market Health point; <0 earns zero",
+                "source": "QQQ EOD close \u00b7 EMA(12,26,9)"
+              },
+              "nd_breadth5d": {
+                "state": "bull",
+                "label": "EXPANDING",
+                "value": 33.194,
+                "note": "Change in average advancing share between adjacent 5D windows; pp",
+                "source": "EXPERIMENTAL constituent estimate; current Wikipedia membership; unofficial adjusted stock closes; 97.0% coverage"
+              }
+            },
+            "names": {
+              "oil": "Crude Oil",
+              "usd": "US Dollar",
+              "tnx": "10Y Yield",
+              "credit": "Credit HYG/IEF",
+              "copper": "Copper",
+              "vix_curve": "VIX Curve",
+              "vxn": "VXN",
+              "nd_def": "Defensives/QQQ",
+              "nd_xle": "XLE/QQQ",
+              "nd_smh": "SMH/QQQ",
+              "qqq_trend": "QQQ Trend",
+              "nd_rsi14": "QQQ RSI (14)",
+              "qqqe_qqq": "QQQE/QQQ",
+              "iwm_qqq": "IWM/QQQ",
+              "nd_breadth1d": "Nasdaq Breadth 1D",
+              "nd_macd": "QQQ MACD (12,26,9)",
+              "nd_breadth5d": "Nasdaq Breadth 5D"
+            },
+            "moving_averages": {
+              "symbol": "QQQ",
+              "as_of": "2026-12-23",
+              "close": 677.26,
+              "averages": {
+                "5": {
+                  "value": 667.896,
+                  "distance_pct": 1.4,
+                  "state": "BULLISH"
+                },
+                "20": {
+                  "value": 653.128,
+                  "distance_pct": 3.69,
+                  "state": "BULLISH"
+                },
+                "50": {
+                  "value": 675.292,
+                  "distance_pct": 0.29,
+                  "state": "BULLISH"
+                },
+                "100": {
+                  "value": 700.488,
+                  "distance_pct": -3.32,
+                  "state": "BEARISH"
+                },
+                "200": {
+                  "value": 687.88,
+                  "distance_pct": -1.54,
+                  "state": "BEARISH"
+                }
+              },
+              "rsi": {
+                "period": 14,
+                "value": 55.92,
+                "state": "NEUTRAL"
+              }
+            },
+            "sources": {
+              "SPY": {
+                "provider": "Yahoo Finance via yfinance (unofficial): SPY",
+                "latest_session": "2026-12-23"
+              },
+              "QQQ": {
+                "provider": "Yahoo Finance via yfinance (unofficial): QQQ",
+                "latest_session": "2026-12-23"
+              },
+              "RSP": {
+                "provider": "Yahoo Finance via yfinance (unofficial): RSP",
+                "latest_session": "2026-12-23"
+              },
+              "QQQE": {
+                "provider": "Yahoo Finance via yfinance (unofficial): QQQE",
+                "latest_session": "2026-12-23"
+              },
+              "IWM": {
+                "provider": "Yahoo Finance via yfinance (unofficial): IWM",
+                "latest_session": "2026-12-23"
+              },
+              "SMH": {
+                "provider": "Yahoo Finance via yfinance (unofficial): SMH",
+                "latest_session": "2026-12-23"
+              },
+              "XLE": {
+                "provider": "Yahoo Finance via yfinance (unofficial): XLE",
+                "latest_session": "2026-12-23"
+              },
+              "XLP": {
+                "provider": "Yahoo Finance via yfinance (unofficial): XLP",
+                "latest_session": "2026-12-23"
+              },
+              "XLV": {
+                "provider": "Yahoo Finance via yfinance (unofficial): XLV",
+                "latest_session": "2026-12-23"
+              },
+              "XLU": {
+                "provider": "Yahoo Finance via yfinance (unofficial): XLU",
+                "latest_session": "2026-12-23"
+              },
+              "HYG": {
+                "provider": "Yahoo Finance via yfinance (unofficial): HYG",
+                "latest_session": "2026-12-23"
+              },
+              "IEF": {
+                "provider": "Yahoo Finance via yfinance (unofficial): IEF",
+                "latest_session": "2026-12-23"
+              },
+              "OIL": {
+                "provider": "Yahoo Finance via yfinance (unofficial): CL=F",
+                "latest_session": "2026-12-23"
+              },
+              "COPPER": {
+                "provider": "Yahoo Finance via yfinance (unofficial): HG=F",
+                "latest_session": "2026-12-23"
+              },
+              "USD": {
+                "provider": "Yahoo Finance via yfinance (unofficial): DX-Y.NYB",
+                "latest_session": "2026-12-23"
+              },
+              "TNX": {
+                "provider": "Yahoo Finance via yfinance (unofficial): ^TNX",
+                "latest_session": "2026-12-23"
+              },
+              "VIX": {
+                "provider": "Cboe historical; Yahoo fallback on missing dates (VIX)",
+                "latest_session": "2026-12-23"
+              },
+              "VXN": {
+                "provider": "Cboe historical; Yahoo fallback on missing dates (VXN)",
+                "latest_session": "2026-12-23"
+              },
+              "VIX3M": {
+                "provider": "Cboe historical; Yahoo fallback on missing dates (VIX3M)",
+                "latest_session": "2026-12-23"
+              },
+              "SPX_BREADTH200": {
+                "provider": "EXPERIMENTAL constituent estimate; current Wikipedia membership; unofficial adjusted stock closes; 99.4% coverage",
+                "latest_session": "2026-12-23"
+              },
+              "NDX_ADV": {
+                "provider": "EXPERIMENTAL constituent estimate; current Wikipedia membership; unofficial adjusted stock closes; 97.0% coverage",
+                "latest_session": "2026-12-23"
+              },
+              "NDX_DECL": {
+                "provider": "EXPERIMENTAL constituent estimate; current Wikipedia membership; unofficial adjusted stock closes; 97.0% coverage",
+                "latest_session": "2026-12-23"
+              }
+            },
+            "warnings": [
+              "Breadth NDX100 validated recent-session constituent coverage: 97.0% (minimum 95%)",
+              "Breadth SP500 validated recent-session constituent coverage: 99.4% (minimum 95%)",
+              "Constituent breadth, when shown, is an ESTIMATE using current membership and adjusted closes; NOT a licensed S&P/Nasdaq benchmark series.",
+              "Unofficial price feeds can fail or change. Inspect N/A labels and actual session date.",
+              "Backtest uses reconstructed daily data and current constituent membership; historical breadth estimates are NOT point-in-time and may be survivorship-biased.",
+              "Public redistribution or display of vendor price data may require permission. Dashboard displays derived states, not full raw histories."
+            ],
+            "confirmation_components": {
+              "volatility": true,
+              "credit": true,
+              "breadth": true,
+              "price": true
+            },
+            "source_audit": {
+              "version": 1,
+              "session": "2026-12-23",
+              "previous_session": "2026-12-21",
+              "observations": {
+                "SPY": {
+                  "provider": "Yahoo Finance via yfinance (unofficial): SPY",
+                  "requested_session": "2026-12-23",
+                  "observation_session": "2026-12-23",
+                  "previous_observation_session": "2026-12-21",
+                  "latest_vendor_session": "2026-12-23",
+                  "status": "same_date_observation"
+                },
+                "QQQ": {
+                  "provider": "Yahoo Finance via yfinance (unofficial): QQQ",
+                  "requested_session": "2026-12-23",
+                  "observation_session": "2026-12-23",
+                  "previous_observation_session": "2026-12-21",
+                  "latest_vendor_session": "2026-12-23",
+                  "status": "same_date_observation"
+                },
+                "RSP": {
+                  "provider": "Yahoo Finance via yfinance (unofficial): RSP",
+                  "requested_session": "2026-12-23",
+                  "observation_session": "2026-12-23",
+                  "previous_observation_session": "2026-12-21",
+                  "latest_vendor_session": "2026-12-23",
+                  "status": "same_date_observation"
+                },
+                "QQQE": {
+                  "provider": "Yahoo Finance via yfinance (unofficial): QQQE",
+                  "requested_session": "2026-12-23",
+                  "observation_session": "2026-12-23",
+                  "previous_observation_session": "2026-12-21",
+                  "latest_vendor_session": "2026-12-23",
+                  "status": "same_date_observation"
+                },
+                "IWM": {
+                  "provider": "Yahoo Finance via yfinance (unofficial): IWM",
+                  "requested_session": "2026-12-23",
+                  "observation_session": "2026-12-23",
+                  "previous_observation_session": "2026-12-21",
+                  "latest_vendor_session": "2026-12-23",
+                  "status": "same_date_observation"
+                },
+                "SMH": {
+                  "provider": "Yahoo Finance via yfinance (unofficial): SMH",
+                  "requested_session": "2026-12-23",
+                  "observation_session": "2026-12-23",
+                  "previous_observation_session": "2026-12-21",
+                  "latest_vendor_session": "2026-12-23",
+                  "status": "same_date_observation"
+                },
+                "XLE": {
+                  "provider": "Yahoo Finance via yfinance (unofficial): XLE",
+                  "requested_session": "2026-12-23",
+                  "observation_session": "2026-12-23",
+                  "previous_observation_session": "2026-12-21",
+                  "latest_vendor_session": "2026-12-23",
+                  "status": "same_date_observation"
+                },
+                "XLP": {
+                  "provider": "Yahoo Finance via yfinance (unofficial): XLP",
+                  "requested_session": "2026-12-23",
+                  "observation_session": "2026-12-23",
+                  "previous_observation_session": "2026-12-21",
+                  "latest_vendor_session": "2026-12-23",
+                  "status": "same_date_observation"
+                },
+                "XLV": {
+                  "provider": "Yahoo Finance via yfinance (unofficial): XLV",
+                  "requested_session": "2026-12-23",
+                  "observation_session": "2026-12-23",
+                  "previous_observation_session": "2026-12-21",
+                  "latest_vendor_session": "2026-12-23",
+                  "status": "same_date_observation"
+                },
+                "XLU": {
+                  "provider": "Yahoo Finance via yfinance (unofficial): XLU",
+                  "requested_session": "2026-12-23",
+                  "observation_session": "2026-12-23",
+                  "previous_observation_session": "2026-12-21",
+                  "latest_vendor_session": "2026-12-23",
+                  "status": "same_date_observation"
+                },
+                "HYG": {
+                  "provider": "Yahoo Finance via yfinance (unofficial): HYG",
+                  "requested_session": "2026-12-23",
+                  "observation_session": "2026-12-23",
+                  "previous_observation_session": "2026-12-21",
+                  "latest_vendor_session": "2026-12-23",
+                  "status": "same_date_observation"
+                },
+                "IEF": {
+                  "provider": "Yahoo Finance via yfinance (unofficial): IEF",
+                  "requested_session": "2026-12-23",
+                  "observation_session": "2026-12-23",
+                  "previous_observation_session": "2026-12-21",
+                  "latest_vendor_session": "2026-12-23",
+                  "status": "same_date_observation"
+                },
+                "OIL": {
+                  "provider": "Yahoo Finance via yfinance (unofficial): CL=F",
+                  "requested_session": "2026-12-23",
+                  "observation_session": "2026-12-23",
+                  "previous_observation_session": "2026-12-21",
+                  "latest_vendor_session": "2026-12-23",
+                  "status": "same_date_observation",
+                  "daily_change": -0.75,
+                  "change_pct": -0.9153038536169326,
+                  "direction": "down",
+                  "settlement_verified": false
+                },
+                "COPPER": {
+                  "provider": "Yahoo Finance via yfinance (unofficial): HG=F",
+                  "requested_session": "2026-12-23",
+                  "observation_session": "2026-12-23",
+                  "previous_observation_session": "2026-12-21",
+                  "latest_vendor_session": "2026-12-23",
+                  "status": "same_date_observation",
+                  "daily_change": 0.07800006866455078,
+                  "change_pct": 1.440178549811039,
+                  "direction": "up",
+                  "settlement_verified": false
+                },
+                "USD": {
+                  "provider": "Yahoo Finance via yfinance (unofficial): DX-Y.NYB",
+                  "requested_session": "2026-12-23",
+                  "observation_session": "2026-12-23",
+                  "previous_observation_session": "2026-12-21",
+                  "latest_vendor_session": "2026-12-23",
+                  "status": "same_date_observation"
+                },
+                "TNX": {
+                  "provider": "Yahoo Finance via yfinance (unofficial): ^TNX",
+                  "requested_session": "2026-12-23",
+                  "observation_session": "2026-12-23",
+                  "previous_observation_session": "2026-12-21",
+                  "latest_vendor_session": "2026-12-23",
+                  "status": "same_date_observation"
+                },
+                "VIX": {
+                  "provider": "Yahoo fallback (unofficial)",
+                  "requested_session": "2026-12-23",
+                  "observation_session": "2026-12-23",
+                  "previous_observation_session": "2026-12-21",
+                  "latest_vendor_session": "2026-12-23",
+                  "status": "same_date_observation"
+                },
+                "VXN": {
+                  "provider": "Yahoo fallback (unofficial)",
+                  "requested_session": "2026-12-23",
+                  "observation_session": "2026-12-23",
+                  "previous_observation_session": "2026-12-21",
+                  "latest_vendor_session": "2026-12-23",
+                  "status": "same_date_observation"
+                },
+                "VIX3M": {
+                  "provider": "Yahoo fallback (unofficial)",
+                  "requested_session": "2026-12-23",
+                  "observation_session": "2026-12-23",
+                  "previous_observation_session": "2026-12-21",
+                  "latest_vendor_session": "2026-12-23",
+                  "status": "same_date_observation"
+                },
+                "SPX_BREADTH200": {
+                  "provider": "EXPERIMENTAL constituent estimate; current Wikipedia membership; unofficial adjusted stock closes; 99.4% coverage",
+                  "requested_session": "2026-12-23",
+                  "observation_session": "2026-12-23",
+                  "previous_observation_session": "2026-12-21",
+                  "latest_vendor_session": "2026-12-23",
+                  "status": "same_date_observation"
+                },
+                "NDX_ADV": {
+                  "provider": "EXPERIMENTAL constituent estimate; current Wikipedia membership; unofficial adjusted stock closes; 97.0% coverage",
+                  "requested_session": "2026-12-23",
+                  "observation_session": "2026-12-23",
+                  "previous_observation_session": "2026-12-21",
+                  "latest_vendor_session": "2026-12-23",
+                  "status": "same_date_observation"
+                },
+                "NDX_DECL": {
+                  "provider": "EXPERIMENTAL constituent estimate; current Wikipedia membership; unofficial adjusted stock closes; 97.0% coverage",
+                  "requested_session": "2026-12-23",
+                  "observation_session": "2026-12-23",
+                  "previous_observation_session": "2026-12-21",
+                  "latest_vendor_session": "2026-12-23",
+                  "status": "same_date_observation"
+                }
+              },
+              "method": "Same-date provider bars; futures session and settlement can differ from equities. Source provenance is not independent price verification.",
+              "early_equity_close": false
+            }
+          },
+          "macd_info": {
+            "macd": -1.40206,
+            "signal": -7.319,
+            "histogram": 5.91695,
+            "relation": "above",
+            "crossover": "none"
+          },
+          "previous_close": 677.99,
+          "close": 677.26,
+          "price_change_pct": -0.10767,
+          "score": 5,
+          "available": 16,
+          "total": 16,
+          "regime": "RISK-ON",
+          "estimated_count": 1,
+          "estimated_signals": [
+            "nd_breadth1d"
+          ],
+          "trend_5d": "IMPROVING",
+          "five_day_delta_range": [
+            -4,
+            -4
+          ],
+          "confirmation": {
+            "confirmed": 4,
+            "available": 4,
+            "total": 4
+          },
+          "swing": "SELECTIVE",
+          "previous_score": 5,
+          "score_delta_1d": 0,
+          "previous_regime": "RISK-ON",
+          "risk_transition": "unchanged",
+          "price_risk_status": "none",
+          "price_risk_label": "No price/risk alert"
+        },
+        "signal_changes": {
+          "status": "complete",
+          "groups": {
+            "shared": {
+              "new_bearish": [
+                {
+                  "label": "US Dollar",
+                  "before": "BULLISH",
+                  "after": "BEARISH DIV"
+                }
+              ],
+              "eased": [
+                {
+                  "label": "Crude Oil",
+                  "before": "BEARISH DIV",
+                  "after": "BULLISH"
+                }
+              ],
+              "other": []
+            },
+            "sp": {
+              "new_bearish": [],
+              "eased": [],
+              "other": [
+                {
+                  "label": "VIX",
+                  "before": "CAUTION",
+                  "after": "BULLISH"
+                },
+                {
+                  "label": "Defensives/SPY",
+                  "before": "BULLISH",
+                  "after": "CAUTION"
+                }
+              ]
+            },
+            "nd": {
+              "new_bearish": [],
+              "eased": [],
+              "other": [
+                {
+                  "label": "Defensives/QQQ",
+                  "before": "BULLISH",
+                  "after": "CAUTION"
+                },
+                {
+                  "label": "SMH/QQQ",
+                  "before": "BULLISH",
+                  "after": "LAGGING"
+                },
+                {
+                  "label": "Nasdaq Breadth 1D",
+                  "before": "STABLE",
+                  "after": "EXPANDING"
                 }
               ]
             }
